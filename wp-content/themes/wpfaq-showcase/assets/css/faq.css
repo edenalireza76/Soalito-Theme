@@ -1,0 +1,650 @@
+/**
+ * WP FAQ Manager — استایل‌های فرانت‌اند
+ * Version: 2.2.1
+ *
+ * همه چیز از روی توکن‌های CSS روی کانتینر ساخته می‌شود؛ بنابراین هر استایل،
+ * طرح‌رنگ یا اندازه فقط چند متغیر را بازنویسی می‌کند (نه قوانین تکراری).
+ * از ویژگی‌های منطقی (inline-start/end) استفاده شده تا RTL بدون کد اضافه کار کند.
+ */
+
+/* ========== توکن‌های پایه ========== */
+.wpfaq-modern-container {
+    --wpfaq-accent: #2563eb;
+    --wpfaq-accent-soft: #eff6ff;
+    --wpfaq-accent-strong: #1d4ed8;
+    --wpfaq-on-accent: #ffffff;
+
+    --wpfaq-surface: #ffffff;
+    --wpfaq-surface-alt: #f8fafc;
+    --wpfaq-surface-active: var(--wpfaq-accent-soft);
+    --wpfaq-text: #111827;
+    --wpfaq-title-text: var(--wpfaq-text);
+    --wpfaq-question-text: var(--wpfaq-text);
+    --wpfaq-text-soft: #4b5563;
+    --wpfaq-border: #e5e7eb;
+
+    --wpfaq-radius: 12px;
+    --wpfaq-gap: 12px;
+    --wpfaq-pad-y: 16px;
+    --wpfaq-pad-x: 20px;
+    --wpfaq-fs-title: 24px;
+    --wpfaq-fs-q: 16px;
+    --wpfaq-fs-a: 15px;
+    --wpfaq-icon-size: 32px;
+    --wpfaq-title-weight: 700;
+    --wpfaq-question-weight: 600;
+    --wpfaq-font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
+
+    --wpfaq-shadow: 0 1px 2px rgba(16, 24, 40, .05);
+    --wpfaq-shadow-hover: 0 8px 24px -12px rgba(16, 24, 40, .25);
+    --wpfaq-ring: 0 0 0 3px color-mix(in srgb, var(--wpfaq-accent) 25%, transparent);
+
+    --wpfaq-speed: .32s;
+    --wpfaq-ease: cubic-bezier(.4, 0, .2, 1);
+
+    margin: 32px 0;
+    font-family: var(--wpfaq-font-family);
+    color: var(--wpfaq-text);
+    text-align: start;
+}
+
+.wpfaq-modern-container *,
+.wpfaq-modern-container *::before,
+.wpfaq-modern-container *::after { box-sizing: border-box; }
+
+/* ========== عنوان ========== */
+.wpfaq-modern-title {
+    font-size: var(--wpfaq-fs-title);
+    font-weight: var(--wpfaq-title-weight);
+    line-height: 1.4;
+    margin: 0 0 20px;
+    color: var(--wpfaq-title-text);
+}
+
+.wpfaq-modern-subtitle {
+    margin: -12px 0 20px;
+    font-size: var(--wpfaq-fs-a);
+    color: var(--wpfaq-text-soft);
+}
+
+/* ========== نوار ابزار (جستجو + باز/بستن همه) ========== */
+.wpfaq-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+/* display صریح ما بر قانون [hidden] مرورگر غلبه می‌کند و باید خنثی شود */
+.wpfaq-toolbar[hidden] { display: none; }
+
+.wpfaq-search {
+    position: relative;
+    flex: 1 1 220px;
+}
+
+.wpfaq-search input {
+    width: 100%;
+    padding: 11px 16px;
+    padding-inline-start: 40px;
+    font: inherit;
+    font-size: 14px;
+    color: var(--wpfaq-text);
+    background: var(--wpfaq-surface);
+    border: 1px solid var(--wpfaq-border);
+    border-radius: calc(var(--wpfaq-radius) - 2px);
+    transition: border-color var(--wpfaq-speed) var(--wpfaq-ease), box-shadow var(--wpfaq-speed) var(--wpfaq-ease);
+}
+
+.wpfaq-search input:focus {
+    outline: none;
+    border-color: var(--wpfaq-accent);
+    box-shadow: var(--wpfaq-ring);
+}
+
+.wpfaq-search::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 14px;
+    top: 50%;
+    width: 16px;
+    height: 16px;
+    transform: translateY(-50%);
+    background: currentColor;
+    color: var(--wpfaq-text-soft);
+    opacity: .55;
+    pointer-events: none;
+    -webkit-mask: var(--wpfaq-search-icon) center / contain no-repeat;
+    mask: var(--wpfaq-search-icon) center / contain no-repeat;
+    --wpfaq-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
+}
+
+.wpfaq-toggle-all {
+    padding: 10px 16px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--wpfaq-accent);
+    background: var(--wpfaq-accent-soft);
+    border: 1px solid transparent;
+    border-radius: calc(var(--wpfaq-radius) - 2px);
+    cursor: pointer;
+    transition: background var(--wpfaq-speed) var(--wpfaq-ease), color var(--wpfaq-speed) var(--wpfaq-ease);
+}
+
+.wpfaq-toggle-all:hover { background: var(--wpfaq-accent); color: var(--wpfaq-on-accent); }
+.wpfaq-toggle-all:focus-visible { outline: none; box-shadow: var(--wpfaq-ring); }
+
+.wpfaq-no-results {
+    display: none;
+    padding: 24px;
+    text-align: center;
+    color: var(--wpfaq-text-soft);
+    font-size: var(--wpfaq-fs-a);
+}
+
+.wpfaq-modern-container.is-empty .wpfaq-no-results { display: block; }
+
+/* پیام‌های راهنما (شورت‌کد بدون شناسه، دسته‌بندی خالی و…) */
+.wpfaq-notice {
+    padding: 16px 20px;
+    margin: 16px 0;
+    font-size: 14px;
+    color: #6b5200;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 8px;
+}
+
+/* ========== لیست و آیتم ========== */
+.wpfaq-modern-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--wpfaq-gap);
+}
+
+.wpfaq-modern-item {
+    background: var(--wpfaq-surface);
+    border: 1px solid var(--wpfaq-border);
+    border-radius: var(--wpfaq-radius);
+    box-shadow: var(--wpfaq-shadow);
+    overflow: hidden;
+    transition: border-color var(--wpfaq-speed) var(--wpfaq-ease),
+                box-shadow var(--wpfaq-speed) var(--wpfaq-ease),
+                transform var(--wpfaq-speed) var(--wpfaq-ease),
+                background var(--wpfaq-speed) var(--wpfaq-ease);
+}
+
+.wpfaq-modern-item:hover { box-shadow: var(--wpfaq-shadow-hover); }
+.wpfaq-modern-item.is-open {
+    border-color: var(--wpfaq-accent);
+    border-color: color-mix(in srgb, var(--wpfaq-accent) 40%, var(--wpfaq-border));
+}
+.wpfaq-modern-item[hidden] { display: none; }
+
+/* ========== سؤال ========== */
+.wpfaq-modern-question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    margin: 0;
+    padding: var(--wpfaq-pad-y) var(--wpfaq-pad-x);
+    font: inherit;
+    font-size: var(--wpfaq-fs-q);
+    font-weight: var(--wpfaq-question-weight);
+    line-height: 1.6;
+    text-align: start;
+    color: var(--wpfaq-question-text);
+    background: var(--wpfaq-surface-alt);
+    border: 0;
+    border-radius: inherit;
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background var(--wpfaq-speed) var(--wpfaq-ease), color var(--wpfaq-speed) var(--wpfaq-ease);
+}
+
+.wpfaq-modern-question:hover { background: var(--wpfaq-accent-soft); background: color-mix(in srgb, var(--wpfaq-accent) 6%, var(--wpfaq-surface-alt)); }
+.wpfaq-modern-question:focus { outline: none; }
+.wpfaq-modern-question:focus-visible { outline: none; box-shadow: var(--wpfaq-ring); }
+
+.wpfaq-modern-question.active {
+    background: var(--wpfaq-surface-active);
+    color: var(--wpfaq-accent-strong);
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+}
+
+.wpfaq-question-text { flex: 1; min-width: 0; word-break: break-word; }
+.wpfaq-question-text mark {
+    padding: 0 2px;
+    color: inherit;
+    background: var(--wpfaq-accent-soft);
+    background: color-mix(in srgb, var(--wpfaq-accent) 20%, transparent);
+    border-radius: 3px;
+}
+
+/* ========== آیکون ========== */
+.wpfaq-modern-icon {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--wpfaq-icon-size);
+    height: var(--wpfaq-icon-size);
+    font-size: calc(var(--wpfaq-icon-size) * .56);
+    font-weight: 400;
+    line-height: 1;
+    color: var(--wpfaq-accent);
+    background: var(--wpfaq-accent-soft);
+    background: color-mix(in srgb, var(--wpfaq-accent) 12%, transparent);
+    border-radius: 50%;
+    transition: transform var(--wpfaq-speed) var(--wpfaq-ease),
+                background var(--wpfaq-speed) var(--wpfaq-ease),
+                color var(--wpfaq-speed) var(--wpfaq-ease);
+}
+
+.wpfaq-modern-icon svg {
+    width: 1em;
+    height: 1em;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.wpfaq-modern-question.active .wpfaq-modern-icon {
+    background: var(--wpfaq-accent);
+    color: var(--wpfaq-on-accent);
+}
+
+/* چرخش فقط برای آیکون‌های جهت‌دار */
+.wpfaq-icon-chevron .wpfaq-modern-question.active .wpfaq-modern-icon,
+.wpfaq-icon-arrow .wpfaq-modern-question.active .wpfaq-modern-icon,
+.wpfaq-icon-caret .wpfaq-modern-question.active .wpfaq-modern-icon { transform: rotate(180deg); }
+
+.wpfaq-icon-plus .wpfaq-modern-question.active .wpfaq-modern-icon { transform: rotate(135deg); }
+
+/* موقعیت آیکون */
+.wpfaq-icon-pos-start .wpfaq-question-text { order: 2; }
+.wpfaq-icon-pos-start .wpfaq-modern-icon { order: 1; }
+
+/* ========== پاسخ (انیمیشن ارتفاع بدون جاوااسکریپت) ========== */
+.wpfaq-modern-answer {
+    display: grid;
+    grid-template-rows: 1fr;
+    color: var(--wpfaq-text-soft);
+    background: var(--wpfaq-surface);
+    font-size: var(--wpfaq-fs-a);
+    line-height: 1.85;
+}
+
+/* لایه بیرونی فقط جمع می‌شود و هیچ padding یا border ندارد — گرید ارتفاعش را
+   صفر می‌کند ولی padding همچنان فضا می‌گیرد و آیتم بسته را باد می‌کند. */
+.wpfaq-answer-inner {
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* لایه داخلی همه فاصله‌گذاری و خط جداکننده را دارد */
+.wpfaq-answer-content {
+    padding: var(--wpfaq-pad-y) var(--wpfaq-pad-x);
+    border-top: 1px solid var(--wpfaq-border);
+}
+
+/* جمع‌شدن فقط وقتی جاوااسکریپت فعال است تا بدون JS و برای خزنده‌ها باز بماند */
+.wpfaq-js .wpfaq-modern-answer {
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--wpfaq-speed) var(--wpfaq-ease);
+}
+
+/* visibility پاسخ بسته را از ترتیب Tab و درخت دسترسی‌پذیری خارج می‌کند —
+   با overflow:hidden به‌تنهایی، لینک‌های داخل پاسخ همچنان قابل فوکوس می‌مانند. */
+.wpfaq-js .wpfaq-modern-answer .wpfaq-answer-inner {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--wpfaq-speed) var(--wpfaq-ease),
+                visibility 0s linear var(--wpfaq-speed);
+}
+
+.wpfaq-js .wpfaq-modern-item.is-open .wpfaq-modern-answer { grid-template-rows: 1fr; }
+
+.wpfaq-js .wpfaq-modern-item.is-open .wpfaq-answer-inner {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity var(--wpfaq-speed) var(--wpfaq-ease), visibility 0s;
+}
+
+.wpfaq-answer-content > :first-child { margin-top: 0; }
+.wpfaq-answer-content > :last-child { margin-bottom: 0; }
+.wpfaq-modern-answer a { color: var(--wpfaq-accent); }
+.wpfaq-modern-answer ul,
+.wpfaq-modern-answer ol { margin: 10px 0; padding-inline-start: 22px; }
+.wpfaq-modern-answer img { max-width: 100%; height: auto; border-radius: 8px; }
+
+/* ========================================================
+   طرح‌های رنگی
+   ======================================================== */
+.wpfaq-scheme-blue    { --wpfaq-accent: #2563eb; --wpfaq-accent-strong: #1d4ed8; --wpfaq-accent-soft: #eff6ff; }
+.wpfaq-scheme-indigo  { --wpfaq-accent: #4f46e5; --wpfaq-accent-strong: #4338ca; --wpfaq-accent-soft: #eef2ff; }
+.wpfaq-scheme-violet  { --wpfaq-accent: #7c3aed; --wpfaq-accent-strong: #6d28d9; --wpfaq-accent-soft: #f5f3ff; }
+.wpfaq-scheme-emerald { --wpfaq-accent: #059669; --wpfaq-accent-strong: #047857; --wpfaq-accent-soft: #ecfdf5; }
+.wpfaq-scheme-teal    { --wpfaq-accent: #0d9488; --wpfaq-accent-strong: #0f766e; --wpfaq-accent-soft: #f0fdfa; }
+.wpfaq-scheme-amber   { --wpfaq-accent: #d97706; --wpfaq-accent-strong: #b45309; --wpfaq-accent-soft: #fffbeb; }
+.wpfaq-scheme-rose    { --wpfaq-accent: #e11d48; --wpfaq-accent-strong: #be123c; --wpfaq-accent-soft: #fff1f2; }
+.wpfaq-scheme-pink    { --wpfaq-accent: #db2777; --wpfaq-accent-strong: #be185d; --wpfaq-accent-soft: #fdf2f8; }
+.wpfaq-scheme-slate   { --wpfaq-accent: #475569; --wpfaq-accent-strong: #334155; --wpfaq-accent-soft: #f1f5f9; }
+.wpfaq-scheme-dark    { --wpfaq-accent: #111827; --wpfaq-accent-strong: #000000; --wpfaq-accent-soft: #f3f4f6; }
+
+/* ========================================================
+   اندازه‌ها
+   ======================================================== */
+.wpfaq-size-sm { --wpfaq-pad-y: 12px; --wpfaq-pad-x: 16px; --wpfaq-fs-q: 15px; --wpfaq-fs-a: 14px; --wpfaq-fs-title: 20px; --wpfaq-icon-size: 26px; --wpfaq-gap: 8px; }
+.wpfaq-size-lg { --wpfaq-pad-y: 22px; --wpfaq-pad-x: 28px; --wpfaq-fs-q: 18px; --wpfaq-fs-a: 16px; --wpfaq-fs-title: 30px; --wpfaq-icon-size: 38px; --wpfaq-gap: 16px; }
+
+/* ========================================================
+   استایل‌های نمایش
+   ======================================================== */
+
+/* 1. Default — کارت نرم (توکن‌های پایه) */
+
+/* 2. Minimal — فقط خط جداکننده */
+.wpfaq-style-minimal { --wpfaq-gap: 0; }
+.wpfaq-style-minimal .wpfaq-modern-item {
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--wpfaq-border);
+    border-radius: 0;
+    box-shadow: none;
+}
+.wpfaq-style-minimal .wpfaq-modern-item:last-child { border-bottom: 0; }
+.wpfaq-style-minimal .wpfaq-modern-item:hover { box-shadow: none; }
+.wpfaq-style-minimal .wpfaq-modern-question,
+.wpfaq-style-minimal .wpfaq-modern-answer { background: transparent; }
+.wpfaq-style-minimal .wpfaq-modern-question { padding-inline: 0; }
+.wpfaq-style-minimal .wpfaq-modern-question:hover { background: transparent; color: var(--wpfaq-accent); }
+.wpfaq-style-minimal .wpfaq-answer-content { padding-inline: 0; padding-top: 0; border-top: 0; }
+
+/* 3. Boxed — قاب ضخیم */
+.wpfaq-style-boxed .wpfaq-modern-item { border-width: 2px; box-shadow: none; }
+.wpfaq-style-boxed .wpfaq-modern-question { background: var(--wpfaq-surface); }
+.wpfaq-style-boxed .wpfaq-modern-question.active { background: var(--wpfaq-surface-active); }
+
+/* 4. Outline — قاب رنگی */
+.wpfaq-style-outline .wpfaq-modern-item {
+    background: transparent;
+    border: 2px solid var(--wpfaq-accent);
+    border-color: color-mix(in srgb, var(--wpfaq-accent) 35%, transparent);
+    box-shadow: none;
+}
+.wpfaq-style-outline .wpfaq-modern-item.is-open { border-color: var(--wpfaq-accent); }
+.wpfaq-style-outline .wpfaq-modern-question,
+.wpfaq-style-outline .wpfaq-modern-answer { background: transparent; }
+.wpfaq-style-outline .wpfaq-answer-content {
+    border-top-color: var(--wpfaq-border);
+    border-top-color: color-mix(in srgb, var(--wpfaq-accent) 25%, transparent);
+}
+
+/* 5. Card — کارت شناور با سایه */
+.wpfaq-style-card { --wpfaq-gap: 16px; }
+.wpfaq-style-card .wpfaq-modern-item {
+    border: 0;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px -4px rgba(16, 24, 40, .1), 0 12px 28px -12px rgba(16, 24, 40, .18);
+}
+.wpfaq-style-card .wpfaq-modern-item:hover { transform: translateY(-3px); box-shadow: 0 12px 20px -8px rgba(16, 24, 40, .16), 0 24px 48px -20px rgba(16, 24, 40, .28); }
+.wpfaq-style-card .wpfaq-modern-question { background: var(--wpfaq-surface); }
+.wpfaq-style-card .wpfaq-answer-content { border-top: 0; padding-top: 0; }
+
+/* 6. Flat — بدون قاب، فقط پس‌زمینه ملایم */
+.wpfaq-style-flat { --wpfaq-gap: 8px; }
+.wpfaq-style-flat .wpfaq-modern-item { border: 0; box-shadow: none; background: var(--wpfaq-surface-alt); }
+.wpfaq-style-flat .wpfaq-modern-item:hover { box-shadow: none; background: var(--wpfaq-surface-alt); background: color-mix(in srgb, var(--wpfaq-accent) 7%, var(--wpfaq-surface-alt)); }
+.wpfaq-style-flat .wpfaq-modern-question,
+.wpfaq-style-flat .wpfaq-modern-answer { background: transparent; }
+.wpfaq-style-flat .wpfaq-answer-content { border-top: 0; padding-top: 0; }
+
+/* 7. Accent — نوار رنگی کناری */
+.wpfaq-style-accent .wpfaq-modern-item {
+    border: 1px solid var(--wpfaq-border);
+    border-inline-start: 4px solid var(--wpfaq-accent);
+    border-inline-start-color: color-mix(in srgb, var(--wpfaq-accent) 45%, transparent);
+    border-radius: 8px;
+    transition: border-inline-start-color var(--wpfaq-speed) var(--wpfaq-ease), box-shadow var(--wpfaq-speed) var(--wpfaq-ease);
+}
+.wpfaq-style-accent .wpfaq-modern-item.is-open { border-inline-start-color: var(--wpfaq-accent); }
+.wpfaq-style-accent .wpfaq-modern-question { background: var(--wpfaq-surface); }
+
+/* 8. Pill — کاملاً گرد */
+.wpfaq-style-pill { --wpfaq-radius: 999px; --wpfaq-pad-x: 26px; }
+/* overflow باید hidden بماند وگرنه پس‌زمینه پاسخ از گوشه‌های گرد بیرون می‌زند */
+.wpfaq-style-pill .wpfaq-modern-item { border-radius: 999px; }
+.wpfaq-style-pill .wpfaq-modern-item.is-open { border-radius: 26px; }
+.wpfaq-style-pill .wpfaq-modern-question { border-radius: 999px; }
+.wpfaq-style-pill .wpfaq-modern-question.active { border-radius: 26px 26px 0 0; }
+.wpfaq-style-pill .wpfaq-answer-content { border-top: 0; }
+
+/* 9. Gradient — سربرگ گرادیانی */
+.wpfaq-style-gradient .wpfaq-modern-item { border: 0; }
+.wpfaq-style-gradient .wpfaq-modern-question {
+    background: var(--wpfaq-accent-soft);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--wpfaq-accent) 10%, #fff), color-mix(in srgb, var(--wpfaq-accent) 3%, #fff));
+}
+.wpfaq-style-gradient .wpfaq-modern-question.active {
+    background: linear-gradient(135deg, var(--wpfaq-accent), var(--wpfaq-accent-strong));
+    color: var(--wpfaq-on-accent);
+}
+.wpfaq-style-gradient .wpfaq-modern-question.active .wpfaq-modern-icon {
+    background: rgba(255, 255, 255, .22);
+    color: var(--wpfaq-on-accent);
+}
+
+/* 10. Glass — شیشه‌ای
+   ته‌رنگ accent لازم است، وگرنه روی پس‌زمینه سفید از یک کارت ساده
+   قابل تشخیص نیست و افکت شیشه دیده نمی‌شود. */
+.wpfaq-style-glass .wpfaq-modern-item {
+    background: rgba(255, 255, 255, .5);
+    background: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--wpfaq-accent) 14%, rgba(255, 255, 255, .72)),
+        color-mix(in srgb, var(--wpfaq-accent) 5%, rgba(255, 255, 255, .5))
+    );
+    border: 1px solid rgba(255, 255, 255, .75);
+    -webkit-backdrop-filter: blur(14px) saturate(170%);
+    backdrop-filter: blur(14px) saturate(170%);
+    box-shadow: 0 8px 32px -12px rgba(16, 24, 40, .28),
+                inset 0 1px 0 rgba(255, 255, 255, .8);
+}
+.wpfaq-style-glass .wpfaq-modern-question,
+.wpfaq-style-glass .wpfaq-modern-answer { background: transparent; }
+.wpfaq-style-glass .wpfaq-modern-question:hover { background: rgba(255, 255, 255, .3); }
+.wpfaq-style-glass .wpfaq-modern-question.active { background: rgba(255, 255, 255, .35); }
+.wpfaq-style-glass .wpfaq-answer-content { border-top-color: rgba(255, 255, 255, .75); }
+
+/* 11. Numbered — شماره‌گذاری خودکار */
+.wpfaq-style-numbered { counter-reset: wpfaq; }
+.wpfaq-style-numbered .wpfaq-modern-item { counter-increment: wpfaq; }
+.wpfaq-style-numbered .wpfaq-question-text::before {
+    content: counter(wpfaq, decimal-leading-zero);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2em;
+    height: 2em;
+    margin-inline-end: 12px;
+    font-size: .8em;
+    font-weight: 700;
+    color: var(--wpfaq-accent);
+    background: var(--wpfaq-accent-soft);
+    border-radius: 8px;
+    vertical-align: middle;
+}
+.wpfaq-style-numbered .wpfaq-modern-question.active .wpfaq-question-text::before {
+    color: var(--wpfaq-on-accent);
+    background: var(--wpfaq-accent);
+}
+
+/* 12. Timeline — خط زمانی */
+.wpfaq-style-timeline { --wpfaq-gap: 4px; --wpfaq-timeline-indent: 28px; }
+.wpfaq-style-timeline .wpfaq-modern-list {
+    position: relative;
+    padding-inline-start: var(--wpfaq-timeline-indent);
+}
+.wpfaq-style-timeline .wpfaq-modern-list::before {
+    content: "";
+    position: absolute;
+    inset-block: 12px;
+    inset-inline-start: 7px;
+    width: 2px;
+    background: var(--wpfaq-border);
+}
+.wpfaq-style-timeline .wpfaq-modern-item {
+    position: relative;
+    background: transparent;
+    border: 0;
+    border-radius: 8px;
+    box-shadow: none;
+    /* نقطه بیرون از کادر آیتم است و overflow پایه آن را می‌بُرد */
+    overflow: visible;
+}
+.wpfaq-style-timeline .wpfaq-modern-item::before {
+    content: "";
+    position: absolute;
+    /* هم‌مرکز با خط عمودی: خط در ۷px با ضخامت ۲px یعنی مرکز ۸px از لبه کانتینر،
+       و آیتم‌ها ۲۸px تورفتگی دارند، پس نقطه ۱۶پیکسلی باید از صفر شروع شود */
+    inset-inline-start: calc(-1 * var(--wpfaq-timeline-indent));
+    top: calc(var(--wpfaq-pad-y) + .6em);
+    width: 12px;
+    height: 12px;
+    background: var(--wpfaq-surface);
+    border: 2px solid var(--wpfaq-border);
+    border-radius: 50%;
+    transition: border-color var(--wpfaq-speed) var(--wpfaq-ease), background var(--wpfaq-speed) var(--wpfaq-ease);
+}
+.wpfaq-style-timeline .wpfaq-modern-item.is-open::before { background: var(--wpfaq-accent); border-color: var(--wpfaq-accent); }
+.wpfaq-style-timeline .wpfaq-modern-item:hover { box-shadow: none; }
+.wpfaq-style-timeline .wpfaq-modern-question,
+.wpfaq-style-timeline .wpfaq-modern-answer { background: transparent; }
+.wpfaq-style-timeline .wpfaq-modern-question { padding-inline-start: 0; }
+.wpfaq-style-timeline .wpfaq-answer-content { padding-inline-start: 0; padding-top: 0; border-top: 0; }
+
+/* 13. Dark — تیره
+   کانتینر باید پس‌زمینه تیره خودش را داشته باشد، وگرنه عنوان و متن‌های روشن
+   روی پس‌زمینه روشن قالب می‌افتند و خوانده نمی‌شوند. */
+.wpfaq-style-dark {
+    padding: clamp(18px, 3vw, 28px);
+    background: #0b1120;
+    border-radius: 14px;
+    --wpfaq-surface: #1f2937;
+    --wpfaq-surface-alt: #111827;
+    --wpfaq-surface-active: #172554;
+    --wpfaq-text: #f9fafb;
+    --wpfaq-text-soft: #d1d5db;
+    --wpfaq-border: #374151;
+    --wpfaq-accent: #60a5fa;
+    --wpfaq-accent-strong: #93c5fd;
+    --wpfaq-accent-soft: #1e3a8a;
+    --wpfaq-on-accent: #0b1120;
+}
+.wpfaq-style-dark .wpfaq-modern-item:hover { box-shadow: 0 8px 24px -12px rgba(0, 0, 0, .7); }
+
+/* 14. Split — سؤال و پاسخ دو ستونه (دسکتاپ) */
+.wpfaq-style-split { --wpfaq-gap: 0; }
+.wpfaq-style-split .wpfaq-modern-item { border: 0; border-bottom: 1px solid var(--wpfaq-border); border-radius: 0; box-shadow: none; }
+.wpfaq-style-split .wpfaq-modern-question,
+.wpfaq-style-split .wpfaq-modern-answer { background: transparent; }
+.wpfaq-style-split .wpfaq-modern-question { padding-inline: 0; font-size: calc(var(--wpfaq-fs-q) + 2px); }
+.wpfaq-style-split .wpfaq-answer-content { padding-inline: 0; padding-top: 0; border-top: 0; }
+@media (min-width: 861px) {
+    .wpfaq-style-split .wpfaq-modern-item { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 24px; padding-block: 8px; }
+    .wpfaq-style-split .wpfaq-modern-question { align-items: flex-start; }
+    /* در حالت دو ستونه همه پاسخ‌ها همیشه باز هستند */
+    .wpfaq-style-split .wpfaq-modern-answer { grid-template-rows: 1fr !important; }
+    .wpfaq-style-split .wpfaq-answer-inner {
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+    .wpfaq-style-split .wpfaq-answer-content { padding-block: var(--wpfaq-pad-y); }
+    .wpfaq-style-split .wpfaq-modern-icon { display: none; }
+    /* همه باز هستند، پس نباید فقط یکی رنگ «فعال» داشته باشد */
+    .wpfaq-style-split .wpfaq-modern-question,
+    .wpfaq-style-split .wpfaq-modern-question.active,
+    .wpfaq-style-split .wpfaq-modern-question:hover {
+        color: var(--wpfaq-text);
+        background: transparent;
+        cursor: default;
+    }
+}
+
+/* ========================================================
+   انیمیشن‌های هاور (اختیاری)
+   ======================================================== */
+.wpfaq-hover-grow  .wpfaq-modern-item:hover { transform: scale(1.015); }
+.wpfaq-hover-float .wpfaq-modern-item:hover { transform: translateY(-4px); }
+.wpfaq-hover-slide .wpfaq-modern-item:hover { transform: translateX(4px); }
+[dir="rtl"] .wpfaq-hover-slide .wpfaq-modern-item:hover { transform: translateX(-4px); }
+.wpfaq-hover-glow  .wpfaq-modern-item:hover { box-shadow: 0 0 0 3px var(--wpfaq-accent-soft); box-shadow: 0 0 0 3px color-mix(in srgb, var(--wpfaq-accent) 18%, transparent); }
+
+/* سفارشی‌سازی‌های صریح پیشخوان باید حتی در استایل‌هایی که پس‌زمینه خودشان
+   را تعیین می‌کنند برنده شوند. کلاس فقط وقتی آن فیلد واقعاً مقدار دارد اضافه می‌شود. */
+.wpfaq-custom-surface .wpfaq-modern-item,
+.wpfaq-custom-surface .wpfaq-modern-answer { background: var(--wpfaq-surface); }
+.wpfaq-custom-question-bg .wpfaq-modern-question:not(.active) { background: var(--wpfaq-surface-alt); }
+.wpfaq-custom-active-bg .wpfaq-modern-question.active { background: var(--wpfaq-surface-active); }
+.wpfaq-custom-border .wpfaq-modern-item,
+.wpfaq-custom-border .wpfaq-answer-content { border-color: var(--wpfaq-border); }
+
+/* ورود تدریجی آیتم‌ها */
+.wpfaq-anim-fade .wpfaq-modern-item {
+    opacity: 0;
+    animation: wpfaq-fade-up .5s var(--wpfaq-ease) forwards;
+    animation-delay: calc(var(--wpfaq-index, 0) * 70ms);
+}
+
+@keyframes wpfaq-fade-up {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* ========================================================
+   ریسپانسیو
+   ======================================================== */
+@media (max-width: 768px) {
+    .wpfaq-modern-container { --wpfaq-pad-y: 14px; --wpfaq-pad-x: 16px; --wpfaq-fs-q: 15px; --wpfaq-fs-a: 14px; --wpfaq-fs-title: 20px; --wpfaq-icon-size: 28px; }
+    .wpfaq-modern-question { gap: 12px; }
+}
+
+@media (max-width: 480px) {
+    .wpfaq-modern-container { --wpfaq-pad-y: 12px; --wpfaq-pad-x: 14px; --wpfaq-fs-q: 14px; --wpfaq-icon-size: 24px; }
+    .wpfaq-style-pill { --wpfaq-pad-x: 18px; }
+    .wpfaq-toolbar { flex-direction: column; align-items: stretch; }
+    .wpfaq-search { flex: 0 0 auto; width: 100%; }
+}
+
+/* ========================================================
+   دسترسی‌پذیری و چاپ
+   ======================================================== */
+@media (prefers-reduced-motion: reduce) {
+    .wpfaq-modern-container *,
+    .wpfaq-modern-container *::before,
+    .wpfaq-modern-container *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001ms !important;
+    }
+    .wpfaq-anim-fade .wpfaq-modern-item { opacity: 1; }
+}
+
+@media print {
+    .wpfaq-toolbar { display: none; }
+    .wpfaq-js .wpfaq-modern-answer { grid-template-rows: 1fr !important; }
+    .wpfaq-js .wpfaq-answer-inner { opacity: 1 !important; visibility: visible !important; }
+    .wpfaq-modern-item { break-inside: avoid; box-shadow: none; }
+    .wpfaq-modern-question { cursor: default; }
+    .wpfaq-modern-icon { display: none; }
+}

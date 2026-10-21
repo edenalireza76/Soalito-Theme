@@ -1,0 +1,44 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 2,
+  "settings": {
+    "appearanceTools": true,
+    "layout": {
+      "contentSize": "780px",
+      "wideSize": "1180px"
+    },
+    "color": {
+      "palette": [
+        {
+          "slug": "ink",
+          "name": "جوهر",
+          "color": "#182230"
+        },
+        {
+          "slug": "primary",
+          "name": "برند",
+          "color": "#14b8a6"
+        },
+        {
+          "slug": "soft",
+          "name": "ملایم",
+          "color": "#f6f7fb"
+        },
+        {
+          "slug": "white",
+          "name": "سفید",
+          "color": "#ffffff"
+        }
+      ]
+    },
+    "typography": {
+      "fontFamilies": [
+        {
+          "fontFamily": "Vazirmatn, Tahoma, Arial, sans-serif",
+          "slug": "vazirmatn",
+          "name": "Vazirmatn"
+        }
+      ]
+    }
+  }
+}

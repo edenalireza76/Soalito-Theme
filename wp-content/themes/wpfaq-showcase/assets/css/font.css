@@ -1,0 +1,17 @@
+/* Typography: Google Fonts / Vazirmatn */
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --sov-font: 'Vazirmatn', Tahoma, Arial, sans-serif;
+}
+
+html, body, button, input, textarea, select, option,
+.moghimwp-sovalito-theme, .moghimwp-sovalito-theme * {
+  font-family: var(--sov-font) !important;
+}
+
+.sov-copy,
+.sov-style-preview p,
+.sov-flow-note {
+  font-family: var(--sov-font) !important;
+}
