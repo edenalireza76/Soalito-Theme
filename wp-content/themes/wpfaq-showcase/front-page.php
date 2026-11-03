@@ -1,72 +1,260 @@
 <?php
-/** @package MoghimWP_Sovalito */
+/**
+ * Front page: hero → features → style gallery → ecosystem → CTA.
+ *
+ * @package MoghimWP_Sovalito
+ */
+
 get_header();
+
+// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- icon helpers return static trusted markup.
+$icon  = 'moghimwp_sovalito_icon';
+$glyph = 'moghimwp_sovalito_glyph';
 ?>
-<main id="primary" class="overflow-hidden">
-<section id="top" class="sov-hero relative overflow-hidden bg-[#f4f7f7] pt-28 sm:pt-32">
-<div class="sov-hero-grid absolute inset-0 pointer-events-none"></div>
-<div class="mx-auto grid w-[min(1180px,calc(100%-32px))] items-center gap-12 pb-20 pt-10 lg:grid-cols-[1.02fr_.98fr] lg:gap-16 lg:pt-16">
-<div class="relative z-10">
-<div class="mb-5 inline-flex items-center gap-2 rounded-full border border-[#478589]/20 bg-white px-3.5 py-2 text-xs font-bold text-[#005A92] shadow-sm"><span class="grid h-6 w-6 place-items-center rounded-lg bg-[#478589]/10 text-[#478589]">؟</span>افزونه سوالات متداول وردپرس</div>
-<h1 class="max-w-2xl text-4xl font-black leading-[1.35] tracking-tight text-slate-950 sm:text-5xl lg:text-[60px]">سوالات متداول سایت را <span class="text-[#478589]">یک‌جا مدیریت</span> کنید.</h1>
-<p class="sov-copy mt-6 max-w-xl text-[15px] leading-8 text-slate-600 sm:text-base">سوالیتو یک افزونه حرفه‌ای برای مدیریت و نمایش سوالات متداول در وردپرس است. FAQ را به نوشته‌ها، برگه‌ها و دسته‌بندی‌بندی‌های سایت متصل کنید و بدون تکرار محتوا، آن را با ظاهر دلخواه در سایت نمایش دهید.</p>
-<div class="mt-8 flex flex-wrap gap-3"><a href="#demos" class="inline-flex items-center gap-2 rounded-2xl bg-slate-950 px-5 py-3.5 text-sm font-extrabold text-white shadow-xl transition hover:-translate-y-0.5 hover:bg-[#005A92]">مشاهده دمو <span aria-hidden="true">←</span></a><a href="#features" class="inline-flex items-center rounded-2xl border border-slate-200 bg-white px-5 py-3.5 text-sm font-bold text-slate-700 transition hover:border-[#478589]/40 hover:text-[#005A92]">امکانات افزونه</a></div>
-<div class="sov-hero-points mt-9 grid grid-cols-3 gap-3 max-w-xl">
-<div class="sov-pulse-point"><span class="sov-pulse-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3.5 4.5 6.7v5.1c0 4.1 2.9 7.5 7.5 8.7 4.6-1.2 7.5-4.6 7.5-8.7V6.7L12 3.5Z"/><path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/></svg></span><span>وردپرس</span></div>
-<div class="sov-pulse-point"><span class="sov-pulse-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 7.5h15v9h-15z"/><path stroke-linecap="round" d="M8 16.5v2M16 16.5v2M7 18.5h10"/><path stroke-linecap="round" stroke-linejoin="round" d="M8 10.5h2M14 10.5h2M10 13.5h4"/></svg></span><span>ووکامرس</span></div>
-<div class="sov-pulse-point"><span class="sov-pulse-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="7.5"/><path stroke-linecap="round" d="M12 8v4l2.7 1.7"/><path stroke-linecap="round" d="M12 3.5v1.5M20.5 12H19"/></svg></span><span>تنظیمات یکپارچه</span></div>
-</div>
-</div>
+<main id="primary">
 
-<div class="relative z-10 mx-auto w-full max-w-[590px]">
-<div class="sov-slider-shell rounded-[34px] border border-white/80 bg-white p-3 shadow-[0_35px_100px_rgba(15,40,50,.14)]">
-<div class="sov-slider" data-sov-slider>
-<div class="sov-slide is-active" data-slide="0">
-<div class="sov-slide-top"><div><span>نمایش سوالات متداول</span><strong>سوالات متداول راهنمای خرید</strong></div><span class="sov-slide-chip">سوالیتو</span></div>
-<div class="sov-admin-card"><div class="sov-admin-head"><div><small>ویرایش نوشته در وردپرس</small><strong>راهنمای خرید</strong></div><span class="sov-admin-status">منتشر شده</span></div><div class="sov-mini-faq"><div class="is-open"><div><strong>چطور می‌توانم وضعیت سفارشم را پیگیری کنم؟</strong><span>−</span></div><p>شماره سفارش را از حساب کاربری یا ایمیل تأیید سفارش پیدا کنید و وضعیت ارسال را از بخش پیگیری سفارش ببینید.</p></div><div><strong>سفارش معمولاً چه زمانی ارسال می‌شود؟</strong><span>+</span></div><div><strong>شرایط بازگشت کالا چیست؟</strong><span>+</span></div></div></div>
-</div>
-<div class="sov-slide" data-slide="1">
-<div class="sov-slide-top"><div><span>انتخاب طرح نمایش</span><strong>ظاهر سوالات متداول را با طراحی سایت هماهنگ کنید</strong></div><span class="sov-slide-chip">۱۴ طرح</span></div>
-<div class="sov-style-board"><div class="sov-style-list"><span class="active"></span><span></span><span></span><span></span><span></span></div><div class="sov-style-preview"><div class="sov-preview-line"></div><div class="sov-preview-row"><strong>سؤال اول</strong><b>⌄</b></div><div class="sov-preview-row"><strong>سؤال دوم</strong><b>⌄</b></div><div class="sov-preview-row active"><strong>سؤال سوم</strong><b>⌃</b></div><p>پاسخ بدون خروج کاربر از صفحه نمایش داده می‌شود و تنظیمات ظاهری سایت روی آن اعمال می‌شود.</p></div></div>
-</div>
-<div class="sov-slide" data-slide="2">
-<div class="sov-slide-top"><div><span>Content Flow</span><strong>یک محتوای FAQ، چند روش نمایش</strong></div><span class="sov-slide-chip">مدیریت ساده</span></div>
-<div class="sov-flow-board"><div class="sov-flow-source"><span>FAQ</span><strong>محتوای FAQ</strong></div><div class="sov-flow-lines"><i></i><i></i><i></i></div><div class="sov-flow-targets"><span>نوشته</span><span>دسته‌بندی</span><span>المنتور</span></div></div><div class="sov-flow-note">محتوای FAQ را یک‌بار مدیریت کنید و در بخش‌های موردنیاز سایت نمایش دهید.</div>
-</div>
-</div>
-<div class="sov-slider-controls"><button type="button" data-slide-prev aria-label="اسلاید قبلی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="m14.5 5-7 7 7 7"/></svg></button><div class="sov-slider-dots"><button class="is-active" type="button" data-slide-dot="0" aria-label="اسلاید اول"></button><button type="button" data-slide-dot="1" aria-label="اسلاید دوم"></button><button type="button" data-slide-dot="2" aria-label="اسلاید سوم"></button></div><button type="button" data-slide-next aria-label="اسلاید بعدی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="m9.5 5 7 7-7 7"/></svg></button></div>
-</div>
-</div>
-</div>
-</div>
-</section>
+	<!-- ============================ Hero ============================ -->
+	<section id="top" class="hero" aria-labelledby="hero-title">
+		<div class="hero__bg" aria-hidden="true">
+			<span class="hero__grid"></span>
+			<span class="hero__glow hero__glow--a" data-parallax="0.12"></span>
+			<span class="hero__glow hero__glow--b" data-parallax="-0.08"></span>
+		</div>
 
-<section id="features" class="sov-section bg-white"><div class="sov-container mx-auto w-[min(1180px,calc(100%-32px))]"><div class="max-w-2xl"><span class="text-xs font-black tracking-wider text-teal-600">مدیریت سوالات متداول در وردپرس</span><h2 class="mt-3 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">سوالات متداول را در همان بخشی از سایت نمایش دهید که کاربر به پاسخ نیاز دارد؛ با مدیریت ساده و ظاهری هماهنگ با قالب.</h2><p class="mt-4 max-w-xl text-sm leading-7 text-slate-500">سوالات و پاسخ‌ها را کنار محتوای مرتبط ثبت کنید و از همان اطلاعات در نمایش خودکار، شورت‌کد، بلوک گوتنبرگ یا ویجت المنتور استفاده کنید.</p></div>
-<div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-<?php
-$features=array(
-array('stack','نمایش سوالات متداول در محل مناسب','برای هر نوشته، برگه، دسته‌بندی‌بندی وبلاگ یا دسته‌بندی محصولات ووکامرس FAQ اختصاص دهید و سوالات متداول را نزدیک همان محتوایی نمایش دهید که کاربر به آن نیاز دارد.'),
-array('search','جستجوی سریع در سوال و پاسخ','جستجوی زنده در متن سوال و پاسخ، پیدا کردن اطلاعات موردنیاز را برای کاربر سریع‌تر و ساده‌تر می‌کند.'),
-array('palette','طراحی FAQ متناسب با سایت','از میان ۱۴ طرح آماده انتخاب کنید و رنگ، فاصله، تایپوگرافی، آیکون و رفتار آکاردئون را مطابق طراحی سایت تنظیم کنید.'),
-array('layers','سازگار با ابزارهای محبوب وردپرس','سوالیتو با گوتنبرگ، المنتور، ووکامرس و REST API کار می‌کند و برای نمایش سوالات متداول، شورت‌کد و خروجی خودکار هم در اختیار شماست.')
-);
-$feature_icons=array(
-'stack'=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="m3.75 7.5 8.25-4 8.25 4-8.25 4-8.25-4Z"/><path stroke-linecap="round" stroke-linejoin="round" d="m3.75 12 8.25 4 8.25-4M3.75 16.5l8.25 4 8.25-4"/></svg>',
-'search'=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6.75"/><path stroke-linecap="round" d="m16 16 4.25 4.25"/></svg>',
-'palette'=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3.75a8.25 8.25 0 1 0 0 16.5h1.25a1.75 1.75 0 0 0 1.06-3.14 1.75 1.75 0 0 1 1.06-3.14h1.13A4.5 4.5 0 0 0 12 3.75Z"/><circle cx="8.25" cy="9" r=".75" fill="currentColor"/><circle cx="12" cy="7.5" r=".75" fill="currentColor"/><circle cx="15.75" cy="9" r=".75" fill="currentColor"/></svg>',
-'layers'=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="m12 3.75 8.25 4.5L12 12.75 3.75 8.25 12 3.75Z"/><path stroke-linecap="round" stroke-linejoin="round" d="m3.75 12 8.25 4.5 8.25-4M3.75 15.75l8.25 4.5 8.25-4"/></svg>'
-);
-foreach($features as $f){?>
-<article class="group relative min-h-[292px] overflow-hidden rounded-[30px] border border-teal-100 bg-white p-7 shadow-[0_14px_45px_rgba(15,118,110,.07)] transition duration-500 hover:-translate-y-2 hover:border-teal-200 hover:shadow-[0_26px_65px_rgba(13,148,136,.15)]">
-<div class="absolute -left-16 -top-16 h-40 w-40 rounded-full bg-teal-50/80 transition duration-500 group-hover:scale-125"></div>
-<div class="relative sov-icon-3d"><?php echo $feature_icons[$f[0]]; ?></div>
-<div class="relative mt-7"><h3 class="text-[17px] font-black text-slate-950"><?php echo esc_html($f[1]);?></h3><p class="mt-3 text-sm leading-8 text-slate-500"><?php echo esc_html($f[2]);?></p><div class="sov-teal-line mt-6 h-[3px] w-12 rounded-full transition-all duration-500 group-hover:w-24"></div></div>
-</article>
-<?php }?></div></section>
-<section id="demos" class="sov-section relative bg-[#effaf8]"><div class="sov-container relative mx-auto w-[min(1180px,calc(100%-32px))]"><div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between"><div class="max-w-2xl"><span class="text-xs font-black tracking-wider text-teal-600">دموی استایل‌های سوالیتو</span><h2 class="mt-3 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">۱۴ سبک نمایش سوالات متداول را بررسی کنید.</h2><p class="mt-4 text-sm leading-7 text-slate-500">طرح‌های مختلف را روی یک نمونه واقعی ببینید و قبل از انتخاب، فاصله‌ها، رنگ‌ها و رفتار آکاردئون را مقایسه کنید.</p></div><div class="flex items-center gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-sm"><span class="grid h-9 w-9 place-items-center rounded-xl bg-teal-50 font-black text-teal-600">۱۴</span><div class="pl-2"><strong class="block text-xs text-slate-900">طرح آماده</strong><span class="text-[10px] text-slate-400">قابل تنظیم با طراحی سایت</span></div></div></div>
-<div class="mt-10 grid gap-6 lg:grid-cols-[280px_1fr] lg:items-start"><aside class="rounded-[28px] border border-slate-200 bg-white p-4 shadow-sm"><div class="mb-4 flex items-center justify-between"><strong class="text-sm font-black text-slate-950">انتخاب طرح نمایش</strong><span id="activeStyleLabel" class="text-[10px] font-bold text-teal-600">پیش‌فرض</span></div><label class="mb-3 flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 focus-within:border-brand-400 focus-within:bg-white"><svg class="h-4 w-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="styleSearch" class="w-full border-0 bg-transparent text-xs outline-none focus:ring-0" type="search" placeholder="جستجو بین طرح‌ها…"></label><nav id="styleJumps" class="grid max-h-[520px] gap-2 overflow-y-auto pr-1" aria-label="انتخاب طرح نمایش FAQ"></nav></aside>
-<div class="min-w-0"><div class="mb-4 flex flex-wrap items-center justify-between gap-3"><div><span id="activeStyleEnglish" class="text-[10px] font-black uppercase tracking-[.18em] text-slate-400">Default</span><h3 id="activeStyleTitle" class="mt-1 text-lg font-black text-slate-950">پیش‌فرض</h3></div><div class="flex items-center gap-2"><button id="directionToggle" type="button" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-600">LTR</button><button id="expandDemo" type="button" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-600">باز کردن همه</button></div></div><div id="showcaseStage" class="relative overflow-hidden rounded-[32px] border border-slate-200 bg-white p-3 shadow-[0_25px_70px_rgba(24,34,48,.08)] sm:p-5"><div id="showcasePreview" class="relative"></div></div><div class="mt-4 grid gap-3 sm:grid-cols-3"><div class="rounded-2xl border border-slate-200 bg-white p-4"><span class="text-[10px] font-bold text-slate-400">جستجو</span><strong class="mt-1 block text-sm text-slate-900">جستجوی سریع</strong></div><div class="rounded-2xl border border-slate-200 bg-white p-4"><span class="text-[10px] font-bold text-slate-400">رفتار</span><strong class="mt-1 block text-sm text-slate-900">کنترل آکاردئون</strong></div><div class="rounded-2xl border border-slate-200 bg-white p-4"><span class="text-[10px] font-bold text-slate-400">داده</span><strong class="mt-1 block text-sm text-slate-900">داده ساختاریافته FAQ</strong></div></div></div></div></div></section>
-<section class="sov-section bg-white"><div class="sov-container mx-auto w-[min(1180px,calc(100%-32px))]"><div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4"><?php $tools=array(array('G','گوتنبرگ','بلوک سوالیتو را در ویرایشگر وردپرس قرار دهید و سوالات متداول را مستقیماً داخل محتوای صفحه نمایش دهید.','violet'),array('E','المنتور','ویجت سوالیتو را در صفحات و آرشیوهای ساخته‌شده با Elementor قرار دهید و تنظیمات نمایش را از همان محیط کنترل کنید.','sky'),array('W','ووکامرس','برای دسته‌بندی‌های محصولات ووکامرس سوالات متداول تعریف کنید و پاسخ‌های مرتبط را در آرشیو نمایش دهید.','emerald'),array('API','REST API','داده‌های FAQ منتشرشده را از REST API دریافت کنید و در رابط‌ها یا پروژه‌های سفارشی خود استفاده کنید.','amber')); foreach($tools as $t){?><div class="rounded-[28px] border border-slate-200 bg-[#f8f9fc] p-6"><span class="sov-icon-3d !h-11 !w-11 !rounded-[14px] !text-sm"><?php echo esc_html($t[0]);?></span><h3 class="mt-5 font-black text-slate-950"><?php echo esc_html($t[1]);?></h3><p class="mt-2 text-sm leading-7 text-slate-500"><?php echo esc_html($t[2]);?></p></div><?php }?></div></div></div></section>
-<section id="install" class="sov-section bg-[#effaf8]"><div class="sov-container mx-auto w-[min(1180px,calc(100%-32px))]"><div class="relative overflow-hidden rounded-[34px] bg-gradient-to-l from-slate-950 via-slate-900 to-indigo-950 p-8 text-white shadow-2xl sm:p-12"><div class="absolute -left-20 -top-24 h-72 w-72 rounded-full bg-teal-500/20 blur-3xl"></div><div class="relative z-10 flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between"><div class="max-w-2xl"><span class="text-xs font-black tracking-wider text-teal-300">سوالیتو؛ افزونه سوالات متداول وردپرس</span><h2 class="mt-3 text-2xl font-black leading-9 sm:text-3xl">پاسخ پرسش‌های پرتکرار را در کنار محتوای مرتبط قرار دهید تا کاربر سریع‌تر به اطلاعات موردنیازش برسد.</h2><p class="mt-4 text-sm leading-7 text-slate-300">محتوای سوالات متداول را یک‌بار مدیریت کنید و آن را با ظاهر هماهنگ و خوانا در بخش‌های موردنیاز سایت نمایش دهید.</p></div><a href="#demos" class="rounded-2xl bg-white px-5 py-3.5 text-center text-sm font-black text-slate-950">مشاهده دمو</a></div></div></div></section>
+		<div class="container hero__inner">
+			<div class="hero__copy">
+				<p class="badge enter" style="--i:0"><span class="badge__dot" aria-hidden="true"></span>افزونه سوالات متداول وردپرس</p>
+				<h1 id="hero-title" class="hero__title enter" style="--i:1">سوالات متداول سایت را <span class="hl">یک‌جا مدیریت</span> کنید.</h1>
+				<p class="hero__lead enter" style="--i:2">سوالیتو یک افزونه حرفه‌ای برای مدیریت و نمایش سوالات متداول در وردپرس است. FAQ را به نوشته‌ها، برگه‌ها و دسته‌بندی‌های سایت متصل کنید و بدون تکرار محتوا، آن را با ظاهر دلخواه در سایت نمایش دهید.</p>
+
+				<div class="hero__actions enter" style="--i:3">
+					<a href="#demos" class="btn btn--primary" data-magnetic>مشاهده دمو <?php echo $glyph( 'arrow-start', 'btn__arrow' ); ?></a>
+					<a href="#features" class="btn btn--ghost" data-magnetic>امکانات افزونه</a>
+				</div>
+
+				<ul class="hero__points enter" style="--i:4">
+					<li><?php echo $icon( 'globe', 'sm' ); ?><span>وردپرس</span></li>
+					<li><?php echo $icon( 'cart', 'sm' ); ?><span>ووکامرس</span></li>
+					<li><?php echo $icon( 'sliders', 'sm' ); ?><span>تنظیمات یکپارچه</span></li>
+				</ul>
+			</div>
+
+			<div class="hero__visual enter" style="--i:2">
+				<div class="float-chip float-chip--a" data-parallax="-0.06" aria-hidden="true"><?php echo $icon( 'palette', 'sm' ); ?><span>۱۴ طرح آماده</span></div>
+				<div class="float-chip float-chip--b" data-parallax="0.07" aria-hidden="true"><?php echo $icon( 'search', 'sm' ); ?><span>جستجوی سریع</span></div>
+
+				<div class="win" data-cursor-theme="dark">
+					<div class="win__bar" aria-hidden="true"><i></i><i></i><i></i></div>
+
+					<div class="slider" data-sov-slider role="group" aria-roledescription="carousel" aria-label="پیش‌نمایش سوالیتو" tabindex="0">
+						<div class="slide is-active" data-slide="0" role="group" aria-roledescription="slide" aria-label="۱ از ۳">
+							<div class="slide__top"><div><span class="slide__kicker">نمایش سوالات متداول</span><strong class="slide__title">سوالات متداول راهنمای خرید</strong></div><span class="slide__chip">سوالیتو</span></div>
+							<div class="admin-card">
+								<div class="admin-card__head"><div><small>ویرایش نوشته در وردپرس</small><strong>راهنمای خرید</strong></div><span class="status-pill">منتشر شده</span></div>
+								<div class="mini-faq">
+									<div class="is-open"><div class="mini-faq__q"><strong>چطور می‌توانم وضعیت سفارشم را پیگیری کنم؟</strong><span aria-hidden="true">−</span></div><p>شماره سفارش را از حساب کاربری یا ایمیل تأیید سفارش پیدا کنید و وضعیت ارسال را از بخش پیگیری سفارش ببینید.</p></div>
+									<div><div class="mini-faq__q"><strong>سفارش معمولاً چه زمانی ارسال می‌شود؟</strong><span aria-hidden="true">+</span></div></div>
+									<div><div class="mini-faq__q"><strong>شرایط بازگشت کالا چیست؟</strong><span aria-hidden="true">+</span></div></div>
+								</div>
+							</div>
+						</div>
+
+						<div class="slide" data-slide="1" role="group" aria-roledescription="slide" aria-label="۲ از ۳" aria-hidden="true">
+							<div class="slide__top"><div><span class="slide__kicker">انتخاب طرح نمایش</span><strong class="slide__title">ظاهر سوالات متداول را با طراحی سایت هماهنگ کنید</strong></div><span class="slide__chip">۱۴ طرح</span></div>
+							<div class="style-board">
+								<div class="style-board__list" aria-hidden="true"><span class="active"></span><span></span><span></span><span></span><span></span></div>
+								<div class="style-board__preview">
+									<div class="style-board__bar" aria-hidden="true"></div>
+									<div class="style-board__row"><strong>سؤال اول</strong><?php echo $glyph( 'chev-down' ); ?></div>
+									<div class="style-board__row"><strong>سؤال دوم</strong><?php echo $glyph( 'chev-down' ); ?></div>
+									<div class="style-board__row active"><strong>سؤال سوم</strong><?php echo $glyph( 'chev-up' ); ?></div>
+									<p class="style-board__note">پاسخ بدون خروج کاربر از صفحه نمایش داده می‌شود و تنظیمات ظاهری سایت روی آن اعمال می‌شود.</p>
+								</div>
+							</div>
+						</div>
+
+						<div class="slide" data-slide="2" role="group" aria-roledescription="slide" aria-label="۳ از ۳" aria-hidden="true">
+							<div class="slide__top"><div><span class="slide__kicker">Content Flow</span><strong class="slide__title">یک محتوای FAQ، چند روش نمایش</strong></div><span class="slide__chip">مدیریت ساده</span></div>
+							<div class="flow">
+								<div class="flow__source"><span>FAQ</span><strong>محتوای FAQ</strong></div>
+								<div class="flow__lines" aria-hidden="true"><i></i><i></i><i></i></div>
+								<div class="flow__targets"><span>نوشته</span><span>دسته‌بندی</span><span>المنتور</span></div>
+							</div>
+							<p class="flow-note">محتوای FAQ را یک‌بار مدیریت کنید و در بخش‌های موردنیاز سایت نمایش دهید.</p>
+						</div>
+					</div>
+
+					<div class="slider-ctrl">
+						<button class="slider-ctrl__btn" type="button" data-slide-prev aria-label="اسلاید قبلی"><?php echo $glyph( 'chev-end' ); ?></button>
+						<div class="dots">
+							<button class="dot is-active" type="button" data-slide-dot="0" aria-label="اسلاید اول" aria-current="true"><i></i></button>
+							<button class="dot" type="button" data-slide-dot="1" aria-label="اسلاید دوم"><i></i></button>
+							<button class="dot" type="button" data-slide-dot="2" aria-label="اسلاید سوم"><i></i></button>
+						</div>
+						<button class="slider-ctrl__btn" type="button" data-slide-next aria-label="اسلاید بعدی"><?php echo $glyph( 'chev-start' ); ?></button>
+						<button class="slider-ctrl__btn slider-ctrl__pause" type="button" data-slide-toggle aria-label="توقف نمایش خودکار"><span class="i-pause"><?php echo $glyph( 'pause' ); ?></span><span class="i-play"><?php echo $glyph( 'play' ); ?></span></button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ========================== Features ========================== -->
+	<section id="features" class="section" aria-labelledby="features-title">
+		<div class="container">
+			<header class="section-head" data-reveal>
+				<p class="eyebrow">مدیریت سوالات متداول در وردپرس</p>
+				<h2 id="features-title">سوالات متداول را در همان بخشی از سایت نمایش دهید که کاربر به پاسخ نیاز دارد؛ <em>با مدیریت ساده و ظاهری هماهنگ با قالب.</em></h2>
+				<p>سوالات و پاسخ‌ها را کنار محتوای مرتبط ثبت کنید و از همان اطلاعات در نمایش خودکار، شورت‌کد، بلوک گوتنبرگ یا ویجت المنتور استفاده کنید.</p>
+			</header>
+
+			<div class="bento" data-stagger>
+				<article class="bento__item bento__item--a bento__item--tint has-icon" data-reveal data-cursor="surface">
+					<?php echo $icon( 'layout' ); ?>
+					<div>
+						<h3>نمایش سوالات متداول در محل مناسب</h3>
+						<p>برای هر نوشته، برگه، دسته‌بندی وبلاگ یا دسته‌بندی محصولات ووکامرس FAQ اختصاص دهید و سوالات متداول را نزدیک همان محتوایی نمایش دهید که کاربر به آن نیاز دارد.</p>
+					</div>
+					<div class="bento__visual tags" aria-hidden="true"><span class="tag tag--on">نوشته</span><span class="tag">برگه</span><span class="tag">دسته‌بندی وبلاگ</span><span class="tag">دسته‌بندی محصولات</span></div>
+				</article>
+
+				<article class="bento__item bento__item--b has-icon" data-reveal data-cursor="surface">
+					<?php echo $icon( 'search' ); ?>
+					<div>
+						<h3>جستجوی سریع در سوال و پاسخ</h3>
+						<p>جستجوی زنده در متن سوال و پاسخ، پیدا کردن اطلاعات موردنیاز را برای کاربر سریع‌تر و ساده‌تر می‌کند.</p>
+					</div>
+					<div class="bento__visual" aria-hidden="true">
+						<div class="mini-search"><?php echo $glyph( 'search' ); ?><span>جستجو در سوالات…</span><b></b></div>
+						<div class="mini-rows"><i></i><i></i><i></i></div>
+					</div>
+				</article>
+
+				<article class="bento__item bento__item--c has-icon" data-reveal data-cursor="surface">
+					<?php echo $icon( 'palette' ); ?>
+					<div>
+						<h3>طراحی FAQ متناسب با سایت</h3>
+						<p>از میان ۱۴ طرح آماده انتخاب کنید و رنگ، فاصله، تایپوگرافی، آیکون و رفتار آکاردئون را مطابق طراحی سایت تنظیم کنید.</p>
+					</div>
+					<div class="bento__visual swatches" aria-hidden="true">
+						<span class="sw" style="--sw:#0d9488"></span><span class="sw" style="--sw:#2563eb"></span><span class="sw" style="--sw:#4f46e5"></span><span class="sw" style="--sw:#059669"></span><span class="sw" style="--sw:#475569"></span>
+					</div>
+				</article>
+
+				<article class="bento__item bento__item--d bento__item--tint has-icon" data-reveal data-cursor="surface">
+					<?php echo $icon( 'plug' ); ?>
+					<div>
+						<h3>سازگار با ابزارهای محبوب وردپرس</h3>
+						<p>سوالیتو با گوتنبرگ، المنتور، ووکامرس و REST API کار می‌کند و برای نمایش سوالات متداول، شورت‌کد و خروجی خودکار هم در اختیار شماست.</p>
+					</div>
+					<div class="bento__visual tags" aria-hidden="true"><span class="tag tag--on">گوتنبرگ</span><span class="tag">المنتور</span><span class="tag">ووکامرس</span><span class="tag">REST API</span><span class="tag">شورت‌کد</span></div>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<!-- ======================== Style gallery ======================== -->
+	<section id="demos" class="section section--tint" aria-labelledby="demos-title">
+		<div class="container">
+			<div class="gallery-head" data-reveal>
+				<div class="section-head">
+					<p class="eyebrow">دموی استایل‌های سوالیتو</p>
+					<h2 id="demos-title">۱۴ سبک نمایش سوالات متداول را بررسی کنید.</h2>
+					<p>طرح‌های مختلف را روی یک نمونه واقعی ببینید و قبل از انتخاب، فاصله‌ها، رنگ‌ها و رفتار آکاردئون را مقایسه کنید.</p>
+				</div>
+				<div class="count-chip">
+					<?php echo $icon( 'palette', 'sm', 'light' ); ?>
+					<div><strong>۱۴ طرح آماده</strong><span>قابل تنظیم با طراحی سایت</span></div>
+				</div>
+			</div>
+
+			<div class="gallery">
+				<aside class="picker" data-reveal aria-label="انتخاب طرح نمایش FAQ">
+					<div class="picker__head"><strong>انتخاب طرح نمایش</strong><span id="activeStyleLabel">پیش‌فرض</span></div>
+					<label class="picker__search">
+						<span class="sr-only">جستجو بین طرح‌ها</span>
+						<?php echo $glyph( 'search' ); ?>
+						<input id="styleSearch" type="search" placeholder="جستجو بین طرح‌ها…" autocomplete="off">
+					</label>
+					<div id="styleJumps" class="picker__list" role="group" aria-label="فهرست طرح‌ها"></div>
+					<p id="styleEmpty" class="picker__empty" role="status" hidden>طرحی با این نام پیدا نشد.</p>
+				</aside>
+
+				<div class="stage" id="showcaseStage" data-reveal="fade">
+					<div class="stage__bar">
+						<div>
+							<span id="activeStyleEnglish" class="stage__en">Default</span>
+							<h3 class="stage__title"><span id="activeStyleTitle">پیش‌فرض</span><span id="stageStatus" class="stage__status"><?php echo $glyph( 'check' ); ?>فعال شد</span></h3>
+						</div>
+						<div class="stage__tools">
+							<button id="directionToggle" type="button" class="chip-btn" aria-label="تغییر جهت نمونه به LTR">LTR</button>
+							<button id="expandDemo" type="button" class="chip-btn">باز کردن همه</button>
+						</div>
+					</div>
+
+					<div class="stage__canvas" id="showcaseCanvas" data-style="default">
+						<div id="showcasePreview" class="stage__content"></div>
+						<div class="skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+					</div>
+
+					<dl class="facts">
+						<div><dt>جستجو</dt><dd>جستجوی سریع</dd></div>
+						<div><dt>رفتار</dt><dd>کنترل آکاردئون</dd></div>
+						<div><dt>داده</dt><dd>داده ساختاریافته FAQ</dd></div>
+					</dl>
+					<p id="sovLive" class="sr-only" role="status" aria-live="polite"></p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ========================= Ecosystem ========================= -->
+	<section id="compat" class="section" aria-labelledby="compat-title">
+		<div class="container">
+			<header class="section-head" data-reveal>
+				<p class="eyebrow">سازگاری</p>
+				<h2 id="compat-title">سازگار با ابزارهای محبوب وردپرس</h2>
+			</header>
+
+			<div class="eco" data-stagger>
+				<?php
+				$tools = array(
+					array( 'blocks', 'گوتنبرگ', 'بلوک سوالیتو را در ویرایشگر وردپرس قرار دهید و سوالات متداول را مستقیماً داخل محتوای صفحه نمایش دهید.' ),
+					array( 'elementor', 'المنتور', 'ویجت سوالیتو را در صفحات و آرشیوهای ساخته‌شده با Elementor قرار دهید و تنظیمات نمایش را از همان محیط کنترل کنید.' ),
+					array( 'bag', 'ووکامرس', 'برای دسته‌بندی‌های محصولات ووکامرس سوالات متداول تعریف کنید و پاسخ‌های مرتبط را در آرشیو نمایش دهید.' ),
+					array( 'api', 'REST API', 'داده‌های FAQ منتشرشده را از REST API دریافت کنید و در رابط‌ها یا پروژه‌های سفارشی خود استفاده کنید.' ),
+				);
+				foreach ( $tools as $tool ) :
+					?>
+					<article class="eco__item has-icon" data-reveal>
+						<?php echo $icon( $tool[0], 'lg', 'deep' ); ?>
+						<h3><?php echo esc_html( $tool[1] ); ?></h3>
+						<p><?php echo esc_html( $tool[2] ); ?></p>
+					</article>
+				<?php endforeach; ?>
+			</div>
+		</div>
+	</section>
+
+	<!-- ============================ CTA ============================ -->
+	<section id="install" class="section section--tint" aria-labelledby="cta-title">
+		<div class="container">
+			<div class="cta" data-reveal="scale" data-cursor-theme="dark">
+				<div class="cta__bg" aria-hidden="true">
+					<span class="cta__orb cta__orb--a" data-parallax="0.1"></span>
+					<span class="cta__orb cta__orb--b" data-parallax="-0.1"></span>
+				</div>
+				<div class="cta__inner">
+					<div>
+						<p class="eyebrow">سوالیتو؛ افزونه سوالات متداول وردپرس</p>
+						<h2 id="cta-title">پاسخ پرسش‌های پرتکرار را در کنار محتوای مرتبط قرار دهید تا کاربر سریع‌تر به اطلاعات موردنیازش برسد.</h2>
+						<p>محتوای سوالات متداول را یک‌بار مدیریت کنید و آن را با ظاهر هماهنگ و خوانا در بخش‌های موردنیاز سایت نمایش دهید.</p>
+					</div>
+					<a href="#demos" class="btn btn--light" data-magnetic>مشاهده دمو <?php echo $glyph( 'arrow-start', 'btn__arrow' ); ?></a>
+				</div>
+			</div>
+		</div>
+	</section>
+
 </main>
 <?php get_footer(); ?>

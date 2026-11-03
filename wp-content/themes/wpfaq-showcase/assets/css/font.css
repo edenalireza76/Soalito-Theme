@@ -1,17 +1,8 @@
-/* Typography: Google Fonts / Vazirmatn */
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
-
-:root {
-  --sov-font: 'Vazirmatn', Tahoma, Arial, sans-serif;
-}
-
-html, body, button, input, textarea, select, option,
-.moghimwp-sovalito-theme, .moghimwp-sovalito-theme * {
-  font-family: var(--sov-font) !important;
-}
-
-.sov-copy,
-.sov-style-preview p,
-.sov-flow-note {
-  font-family: var(--sov-font) !important;
+/* Vazirmatn (variable, OFL) — served locally: no third-party request, no layout shift from a late swap. */
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("../fonts/Vazirmatn-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
 }

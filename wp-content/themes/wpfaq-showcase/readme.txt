@@ -2,7 +2,7 @@
 Contributors: moghimwp
 Requires at least: 6.0
 Requires PHP: 7.4
-Stable tag: 1.7.0
+Stable tag: 2.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,20 +22,18 @@ MoghimWP — Alireza Moghimian
 * جستجوی زنده در میان استایل‌ها
 * نمایش RTL/LTR برای بررسی سریع سازگاری
 * طراحی واکنش‌گرا برای موبایل، تبلت و دسکتاپ
-* فونت Vazirmatn از Google Fonts
+* فونت Vazirmatn به‌صورت محلی (بدون درخواست به سرویس خارجی)
 * پشتیبانی از منوی قابل مدیریت وردپرس
 * ساختار استاندارد قالب وردپرس با header، footer، front-page و fallback
-* رابط اصلی با Tailwind CSS
+* سیستم طراحی یکپارچه با CSS Tokens، آیکون‌های سه‌بعدی، اسکرول انیمیشنی و کرسر اختصاصی (فقط برای ماوس)
 
 == توجه فنی ==
 
-برای اینکه ZIP بدون مرحله build قابل نصب باشد، Tailwind CSS از Play CDN در صفحه عمومی بارگذاری می‌شود. برای انتشار نهایی با ترافیک بالا، بهتر است همین کلاس‌ها با Tailwind CLI به CSS محلی build و سپس در functions.php enqueue شوند.
-
-محتوای FAQ نمونه در assets/js/showcase.js قرار دارد و فقط برای نمایش دمو است.
+قالب هیچ وابستگی build یا CDN ندارد. استایل‌ها در assets/css به‌صورت لایه‌ای (tokens → base → components → sections) و اسکریپت‌ها در assets/js (ui.js و showcase.js) قرار دارند. محتوای FAQ نمونه در assets/js/showcase.js فقط برای نمایش دمو است.
 
 
 Font note:
-The showcase uses Vazirmatn from Google Fonts. The theme loads the family through wp_enqueue_style and applies it consistently across the UI.
+Vazirmatn (SIL OFL) is bundled locally in assets/fonts and applied across the UI.
 
 
-UI icons: Heroicons (MIT License). The showcase uses Heroicons SVG paths for interface icons.
+UI icons: custom soft-3D icon tiles drawn for this theme (inc/icons.php).

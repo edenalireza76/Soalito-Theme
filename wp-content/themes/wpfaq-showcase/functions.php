@@ -9,7 +9,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MOGHIMWP_SOVALITO_VERSION', '1.7.0' );
+define( 'MOGHIMWP_SOVALITO_VERSION', '2.0.0' );
+
+require_once get_theme_file_path( '/inc/icons.php' );
 
 function moghimwp_sovalito_setup() {
 	load_theme_textdomain( 'moghimwp-sovalito', get_template_directory() . '/languages' );
@@ -48,77 +50,32 @@ function moghimwp_sovalito_asset_version( $relative_path ) {
 	return file_exists( $file ) ? (string) filemtime( $file ) : MOGHIMWP_SOVALITO_VERSION;
 }
 
+/**
+ * Styles are layered: tokens → base → components → sections.
+ * Everything is local; the theme makes no third-party requests.
+ */
 function moghimwp_sovalito_enqueue_assets() {
-	wp_enqueue_style(
-		'moghimwp-vazirmatn',
-		'https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap',
-		array(),
-		null
+	$styles = array(
+		'moghimwp-sovalito-font'       => array( '/assets/css/font.css', array() ),
+		'moghimwp-sovalito-tokens'     => array( '/assets/css/tokens.css', array( 'moghimwp-sovalito-font' ) ),
+		'moghimwp-sovalito-base'       => array( '/assets/css/base.css', array( 'moghimwp-sovalito-tokens' ) ),
+		'moghimwp-sovalito-components' => array( '/assets/css/components.css', array( 'moghimwp-sovalito-base' ) ),
+		'moghimwp-sovalito-sections'   => array( '/assets/css/sections.css', array( 'moghimwp-sovalito-components' ) ),
+		'moghimwp-sovalito-faq'        => array( '/assets/css/faq.css', array( 'moghimwp-sovalito-tokens' ) ),
 	);
 
-	wp_enqueue_style(
-		'moghimwp-sovalito-font',
-		get_theme_file_uri( '/assets/css/font.css' ),
-		array(),
-		moghimwp_sovalito_asset_version( '/assets/css/font.css' )
-	);
+	foreach ( $styles as $handle => $style ) {
+		wp_enqueue_style(
+			$handle,
+			get_theme_file_uri( $style[0] ),
+			$style[1],
+			moghimwp_sovalito_asset_version( $style[0] )
+		);
+	}
 
-	wp_enqueue_style(
-		'moghimwp-sovalito-showcase',
-		get_theme_file_uri( '/assets/css/showcase.css' ),
-		array( 'moghimwp-sovalito-font' ),
-		moghimwp_sovalito_asset_version( '/assets/css/showcase.css' )
-	);
-
-	wp_enqueue_style(
-		'moghimwp-sovalito-faq',
-		get_theme_file_uri( '/assets/css/faq.css' ),
-		array( 'moghimwp-sovalito-font' ),
-		moghimwp_sovalito_asset_version( '/assets/css/faq.css' )
-	);
-
-	/*
-	 * Tailwind's Play CDN is used for the standalone showcase so the ZIP can
-	 * be installed without a Node build step. The component-specific FAQ
-	 * renderer remains local and does not depend on a remote stylesheet.
-	 */
-	wp_enqueue_script(
-		'tailwindcss',
-		'https://cdn.tailwindcss.com',
-		array(),
-		null,
-		false
-	);
-
-	wp_add_inline_script(
-		'tailwindcss',
-		'window.tailwind = window.tailwind || {}; tailwind.config = ' . wp_json_encode(
-			array(
-				'rtl'       => true,
-				'theme'     => array(
-					'extend' => array(
-						'fontFamily' => array(
-							'sans' => array( 'Vazirmatn', 'Tahoma', 'Arial', 'sans-serif' ),
-						),
-						'colors'     => array(
-							'brand' => array(
-								'50'  => '#edf5f5',
-								'100' => '#d9e8e9',
-								'400' => '#6ea4a7',
-								'500' => '#478589',
-								'600' => '#326f73',
-								'700' => '#285c60',
-							),
-						),
-						'boxShadow'  => array(
-							'soft' => '0 20px 60px rgba(15, 118, 110, .10)',
-							'glow' => '0 18px 50px rgba(20, 184, 166, .20)',
-						),
-					),
-				),
-			)
-		) . ';',
-		'before'
+	$script_args = array(
+		'in_footer' => true,
+		'strategy'  => 'defer',
 	);
 
 	wp_enqueue_script(
@@ -126,35 +83,57 @@ function moghimwp_sovalito_enqueue_assets() {
 		get_theme_file_uri( '/assets/js/faq.js' ),
 		array(),
 		moghimwp_sovalito_asset_version( '/assets/js/faq.js' ),
-		true
+		$script_args
 	);
 
 	wp_enqueue_script(
-		'moghimwp-sovalito-showcase',
-		get_theme_file_uri( '/assets/js/showcase.js' ),
+		'moghimwp-sovalito-ui',
+		get_theme_file_uri( '/assets/js/ui.js' ),
 		array(),
-		moghimwp_sovalito_asset_version( '/assets/js/showcase.js' ),
-		true
+		moghimwp_sovalito_asset_version( '/assets/js/ui.js' ),
+		$script_args
 	);
+
+	if ( is_front_page() ) {
+		wp_enqueue_script(
+			'moghimwp-sovalito-showcase',
+			get_theme_file_uri( '/assets/js/showcase.js' ),
+			array( 'moghimwp-sovalito-faq' ),
+			moghimwp_sovalito_asset_version( '/assets/js/showcase.js' ),
+			$script_args
+		);
+	}
 }
 add_action( 'wp_enqueue_scripts', 'moghimwp_sovalito_enqueue_assets' );
 
+/** Preload the variable font: it is needed for the first paint of the hero heading (LCP). */
+function moghimwp_sovalito_preload_font() {
+	printf(
+		'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
+		esc_url( get_theme_file_uri( '/assets/fonts/Vazirmatn-Variable.woff2' ) )
+	);
+}
+add_action( 'wp_head', 'moghimwp_sovalito_preload_font', 1 );
+
+/** Fallback menu: every link points to a real section of the front page. */
 function moghimwp_sovalito_fallback_menu() {
 	$links = array(
-		'styles'   => __( 'استایل‌ها', 'moghimwp-sovalito' ),
 		'features' => __( 'امکانات', 'moghimwp-sovalito' ),
+		'demos'    => __( 'استایل‌ها', 'moghimwp-sovalito' ),
+		'compat'   => __( 'سازگاری', 'moghimwp-sovalito' ),
 	);
 
-	echo '<ul class="flex items-center gap-7 text-sm font-semibold">';
+	echo '<ul>';
 	foreach ( $links as $anchor => $label ) {
 		printf(
-			'<li><a class="transition hover:text-brand-500" href="%1$s">%2$s</a></li>',
+			'<li><a href="%1$s">%2$s</a></li>',
 			esc_url( home_url( '/#' . $anchor ) ),
 			esc_html( $label )
 		);
 	}
 	echo '</ul>';
 }
+
 add_filter(
 	'body_class',
 	function ( $classes ) {
