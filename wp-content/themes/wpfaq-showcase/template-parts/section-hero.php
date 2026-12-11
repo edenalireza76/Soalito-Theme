@@ -23,16 +23,16 @@ $schemes  = soalito_faq_schemes();
 
 			<h1 class="hero__title" id="hero-title" data-reveal>
 				<?php echo esc_html( soalito_opt( 'hero_title_a' ) ); ?>
-				<span class="hero__hl"><?php echo esc_html( soalito_opt( 'hero_title_hl' ) ); ?></span>
+				<span class="hero__hl"><span class="sel"><span class="sel__text"><?php echo esc_html( soalito_opt( 'hero_title_hl' ) ); ?></span><i class="sel__h sel__h--1" aria-hidden="true"></i><i class="sel__h sel__h--2" aria-hidden="true"></i><i class="sel__h sel__h--3" aria-hidden="true"></i><i class="sel__h sel__h--4" aria-hidden="true"></i><span class="sel__cursor" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 3l16 7-7 2.5L10.5 20z" fill="currentColor" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><span>پیکسی</span></span></span></span>
 				<?php echo esc_html( soalito_opt( 'hero_title_b' ) ); ?>
 			</h1>
 
 			<div class="hero__desc" data-reveal><?php echo wp_kses_post( soalito_opt( 'hero_desc' ) ); ?></div>
 
 			<div class="hero__ctas" data-reveal>
-				<a class="btn btn--primary btn--lg btn--shine" <?php echo soalito_href( $btn1_url ); // phpcs:ignore ?>>
-					<?php echo soalito_glyph( 'cart' ); // phpcs:ignore ?>
+				<a class="btn btn--primary btn--lg btn--shine btn--chip" <?php echo soalito_href( $btn1_url ); // phpcs:ignore ?>>
 					<span><?php echo esc_html( soalito_opt( 'hero_btn1_text' ) ); ?></span>
+					<span class="btn__chip" aria-hidden="true"><?php echo soalito_glyph( 'arrow-l' ); // phpcs:ignore ?></span>
 				</a>
 				<?php if ( soalito_opt( 'hero_btn2_text' ) ) : ?>
 					<a class="btn btn--ghost btn--lg" <?php echo soalito_href( soalito_opt( 'hero_btn2_url', '#showcase' ) ); // phpcs:ignore ?>>
@@ -95,16 +95,18 @@ $schemes  = soalito_faq_schemes();
 
 	<?php $stats = soalito_rows( 'hero_stats' ); if ( $stats ) : ?>
 		<div class="wrap">
-			<dl class="stats" data-reveal>
-				<?php foreach ( $stats as $s ) :
+			<ul class="stats">
+				<?php foreach ( $stats as $i => $s ) :
 					$num = soalito_en( $s['num'] );
 					?>
-					<div class="stats__item">
-						<dt><?php echo esc_html( $s['label'] ); ?></dt>
-						<dd><span data-count="<?php echo esc_attr( preg_replace( '/[^0-9.]/', '', $num ) ); ?>"><?php echo esc_html( soalito_fa( $s['num'] ) ); ?></span></dd>
-					</div>
+					<li class="stat" data-reveal style="--d:<?php echo (int) $i; ?>">
+						<?php echo soalito_icon3d( ! empty( $s['icon'] ) ? $s['icon'] : 'tile:sparkle:teal', 'md' ); // phpcs:ignore ?>
+						<span class="stat__num"><span data-count="<?php echo esc_attr( preg_replace( '/[^0-9.]/', '', $num ) ); ?>"><?php echo esc_html( soalito_fa( $s['num'] ) ); ?></span></span>
+						<span class="stat__label"><?php echo esc_html( $s['label'] ); ?></span>
+						<?php if ( 0 === $i ) : ?><span class="stat__badge" aria-hidden="true"><?php echo soalito_doodle( 'sparkle' ); // phpcs:ignore ?></span><?php endif; ?>
+					</li>
 				<?php endforeach; ?>
-			</dl>
+			</ul>
 		</div>
 	<?php endif; ?>
 </section>

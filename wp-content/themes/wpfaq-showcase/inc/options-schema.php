@@ -94,8 +94,8 @@ function soalito_schema() {
 				array( 'id' => 'c_sun', 'type' => 'color', 'title' => 'رنگ گرم (ستاره و نشان تخفیف)', 'default' => '#F2A93B' ),
 				array( 'id' => 'radius_base', 'type' => 'number', 'title' => 'گردی گوشه کارت‌ها (px)', 'default' => '22' ),
 				array( 'id' => 'btn_radius', 'type' => 'text', 'title' => 'گردی گوشه دکمه‌ها', 'desc' => 'مثلاً 14px یا 999px برای کپسولی', 'default' => '14px' ),
-				array( 'id' => 'font_name', 'type' => 'text', 'title' => 'نام خانواده فونت', 'default' => 'Vazirmatn' ),
-				array( 'id' => 'font_woff2', 'type' => 'media', 'title' => 'فایل فونت WOFF2 سفارشی', 'desc' => 'خالی = وزیرمتن محلی داخل قالب (بدون CDN).', 'default' => '' ),
+				array( 'id' => 'font_name', 'type' => 'text', 'title' => 'نام خانواده فونت', 'default' => 'Peyda' ),
+				array( 'id' => 'font_woff2', 'type' => 'media', 'title' => 'فایل فونت WOFF2 سفارشی', 'desc' => 'خالی = فونت پیدا (۹ وزن، محلی داخل قالب).', 'default' => '' ),
 				array( 'id' => 'font_css_url', 'type' => 'text', 'title' => 'لینک CSS فونت خارجی', 'default' => '' ),
 				array( 'id' => 'base_font_size', 'type' => 'number', 'title' => 'اندازه فونت پایه (px)', 'default' => '16' ),
 			),
@@ -166,14 +166,15 @@ function soalito_schema() {
 					'type'    => 'repeater',
 					'title'   => 'آمار هیرو',
 					'fields'  => array(
+						array( 'id' => 'icon', 'type' => 'icon', 'title' => 'آیکون' ),
 						array( 'id' => 'num', 'type' => 'text', 'title' => 'عدد' ),
 						array( 'id' => 'label', 'type' => 'text', 'title' => 'برچسب' ),
 					),
 					'default' => array(
-						array( 'num' => '14', 'label' => 'استایل آماده' ),
-						array( 'num' => '10', 'label' => 'طیف رنگی' ),
-						array( 'num' => '5', 'label' => 'مسیر نمایش' ),
-						array( 'num' => '4', 'label' => 'محل ثبت FAQ' ),
+						array( 'icon' => 'palette-blue', 'num' => '14', 'label' => 'استایل آماده برای هر سلیقه' ),
+						array( 'icon' => 'swatch-orange', 'num' => '10', 'label' => 'طیف رنگی هماهنگ با برند' ),
+						array( 'icon' => 'layout-purple', 'num' => '5', 'label' => 'مسیر نمایش از یک داده' ),
+						array( 'icon' => 'swatch-teal', 'num' => '4', 'label' => 'محل ثبت FAQ در سایت' ),
 					),
 				),
 				array( 'id' => 'hero_demo_title', 'type' => 'text', 'title' => 'عنوان کارت پیش‌نمایش', 'default' => 'سوالات متداول ارسال' ),
@@ -230,7 +231,7 @@ function soalito_schema() {
 			'icon'   => 'dashicons-layout',
 			'fields' => array(
 				array( 'id' => 'showcase_kicker', 'type' => 'text', 'title' => 'برچسب کوچک', 'default' => 'پیش‌نمایش زنده' ),
-				array( 'id' => 'showcase_title', 'type' => 'text', 'title' => 'عنوان', 'default' => '۱۴ استایل، ۱۰ طیف رنگ؛ همین حالا امتحان کنید' ),
+				array( 'id' => 'showcase_title', 'type' => 'text', 'title' => 'عنوان', 'desc' => 'برای رنگی کردن بخشی از عنوان، آن را بین دو ستاره بگذارید: *متن*', 'default' => '۱۴ استایل، *۱۰ طیف رنگ*' ),
 				array( 'id' => 'showcase_desc', 'type' => 'textarea', 'title' => 'توضیح', 'default' => 'استایل، رنگ، اندازه و آیکون را عوض کنید؛ دقیقاً همان گزینه‌هایی که در تب «طراحی» افزونه دارید.' ),
 				array( 'id' => 'showcase_canvas_title', 'type' => 'text', 'title' => 'عنوان ویجت نمونه', 'default' => 'سوالات متداول' ),
 				array(
@@ -273,7 +274,7 @@ function soalito_schema() {
 			'icon'   => 'dashicons-screenoptions',
 			'fields' => array(
 				array( 'id' => 'features_kicker', 'type' => 'text', 'title' => 'برچسب کوچک', 'default' => 'چرا سوالیتو' ),
-				array( 'id' => 'features_title', 'type' => 'text', 'title' => 'عنوان', 'default' => 'همه چیزی که یک FAQ حرفه‌ای لازم دارد' ),
+				array( 'id' => 'features_title', 'type' => 'text', 'title' => 'عنوان', 'desc' => 'برای رنگی کردن بخشی از عنوان، آن را بین دو ستاره بگذارید: *متن*', 'default' => 'هر چیزی که یک FAQ *حرفه‌ای* لازم دارد' ),
 				array( 'id' => 'features_desc', 'type' => 'textarea', 'title' => 'توضیح', 'default' => 'از ثبت سؤال تا نمایش در نتایج گوگل؛ بدون کدنویسی و بدون وابستگی به CDN.' ),
 				array(
 					'id'      => 'features_items',
@@ -307,7 +308,7 @@ function soalito_schema() {
 			'icon'   => 'dashicons-editor-code',
 			'fields' => array(
 				array( 'id' => 'methods_kicker', 'type' => 'text', 'title' => 'برچسب کوچک', 'default' => 'پنج مسیر، یک داده' ),
-				array( 'id' => 'methods_title', 'type' => 'text', 'title' => 'عنوان', 'default' => 'هر جا که لازم است، با روشی که دوست دارید' ),
+				array( 'id' => 'methods_title', 'type' => 'text', 'title' => 'عنوان', 'desc' => 'برای رنگی کردن بخشی از عنوان، آن را بین دو ستاره بگذارید: *متن*', 'default' => 'هر جا لازم است، *همان‌جا* نشانش بده' ),
 				array( 'id' => 'methods_desc', 'type' => 'textarea', 'title' => 'توضیح', 'default' => 'همه روش‌ها از همان داده مشترک استفاده می‌کنند. برای هر محل فقط یک روش را فعال کنید تا محتوا و اسکیما تکرار نشود.' ),
 				array(
 					'id'      => 'methods_tabs',
@@ -316,15 +317,16 @@ function soalito_schema() {
 					'fields'  => array(
 						array( 'id' => 'icon', 'type' => 'icon', 'title' => 'آیکون' ),
 						array( 'id' => 'title', 'type' => 'text', 'title' => 'عنوان تب' ),
+						array( 'id' => 'file', 'type' => 'text', 'title' => 'نام فایل روی کارت کد' ),
 						array( 'id' => 'desc', 'type' => 'html', 'title' => 'توضیح' ),
 						array( 'id' => 'code', 'type' => 'code', 'title' => 'کد نمونه' ),
 					),
 					'default' => array(
-						array( 'icon' => 'tile:bolt:teal', 'title' => 'نمایش خودکار', 'desc' => 'بدون درج هیچ کدی، FAQ بعد از محتوای نوشته‌ها و برگه‌ها و بعد از توضیحات دسته در آرشیوها چاپ می‌شود. برای آرشیوهای ساخته‌شده با المنتور گزینه جداگانه دارد.', 'code' => "مدیریت سوالات متداول ← تب نمایش\n✓ انتهای نوشته‌ها و برگه‌ها\n✓ آرشیوهای معمولی دسته‌بندی\n○ آرشیوهای ساخته‌شده با Elementor" ),
-						array( 'icon' => 'tile:shortcode:purple', 'title' => 'شورت‌کد', 'desc' => 'برای ویرایشگر کلاسیک، ابزارک متن یا قالب سفارشی. هر ویژگی‌ای که ننویسید از تنظیمات سراسری ارث می‌برد.', 'code' => "[wpfaq id=\"123\"]\n[wpfaq id=\"123\" style=\"card\" scheme=\"emerald\" size=\"lg\"]\n[wpfaq id=\"123\" search=\"1\" multiple=\"1\" first_open=\"0\"]\n[wpfaq_category category=\"shipping\" style=\"minimal\" schema=\"0\"]" ),
-						array( 'icon' => 'tile:block:blue', 'title' => 'بلوک گوتنبرگ', 'desc' => 'بلوک «سوالیتو» را اضافه کنید؛ شناسه را خالی بگذارید تا FAQ همان نوشته نمایش داده شود. گزینه «ارث‌بری از تنظیمات» فقط چیزی را override می‌کند که لازم دارید.', 'code' => "/  سوالیتو\n→ منبع: نوشته فعلی یا شناسه دلخواه\n→ استایل، رنگ، اندازه، آیکون، هاور\n→ سؤال اول، چند پاسخ، جستجو، Schema" ),
-						array( 'icon' => 'elementor', 'title' => 'ویجت المنتور', 'desc' => 'ویجت «مدیریت سوالات متداول» با چهار منبع داده و کنترل کامل رنگ، تایپوگرافی، کادر، سایه، فاصله و آیکون سفارشی.', 'code' => "منبع داده:\n• ورود دستی (فقط همین ویجت)\n• برگه / نوشته فعلی\n• دسته وبلاگ یا دسته محصول\n• شناسه سفارشی نوشته" ),
-						array( 'icon' => 'tile:api:ink', 'title' => 'REST API', 'desc' => 'برای فرانت‌اند جدا (هدلس). API فقط‌خواندنی است و داده عمومی FAQ را برمی‌گرداند.', 'code' => "GET /wp-json/wpfaq/v1/faq/123?type=post\nGET /wp-json/wpfaq/v1/faq/45?type=term\nGET /wp-json/wpfaq/v1/categories?taxonomy=product_cat" ),
+						array( 'icon' => 'tile:bolt:teal', 'title' => 'نمایش خودکار', 'file' => 'settings › display', 'desc' => 'بدون درج هیچ کدی، FAQ بعد از محتوای نوشته‌ها و برگه‌ها و بعد از توضیحات دسته در آرشیوها چاپ می‌شود. برای آرشیوهای ساخته‌شده با المنتور گزینه جداگانه دارد.', 'code' => "مدیریت سوالات متداول ← تب نمایش\n✓ انتهای نوشته‌ها و برگه‌ها\n✓ آرشیوهای معمولی دسته‌بندی\n○ آرشیوهای ساخته‌شده با Elementor" ),
+						array( 'icon' => 'tile:shortcode:purple', 'title' => 'شورت‌کد', 'file' => 'shortcodes.txt', 'desc' => 'برای ویرایشگر کلاسیک، ابزارک متن یا قالب سفارشی. هر ویژگی‌ای که ننویسید از تنظیمات سراسری ارث می‌برد.', 'code' => "[wpfaq id=\"123\"]\n[wpfaq id=\"123\" style=\"card\" scheme=\"emerald\" size=\"lg\"]\n[wpfaq id=\"123\" search=\"1\" multiple=\"1\" first_open=\"0\"]\n[wpfaq_category category=\"shipping\" style=\"minimal\" schema=\"0\"]" ),
+						array( 'icon' => 'tile:block:blue', 'title' => 'بلوک گوتنبرگ', 'file' => 'block-editor', 'desc' => 'بلوک «سوالیتو» را اضافه کنید؛ شناسه را خالی بگذارید تا FAQ همان نوشته نمایش داده شود. گزینه «ارث‌بری از تنظیمات» فقط چیزی را override می‌کند که لازم دارید.', 'code' => "/  سوالیتو\n→ منبع: نوشته فعلی یا شناسه دلخواه\n→ استایل، رنگ، اندازه، آیکون، هاور\n→ سؤال اول، چند پاسخ، جستجو، Schema" ),
+						array( 'icon' => 'elementor', 'title' => 'ویجت المنتور', 'file' => 'elementor-widget', 'desc' => 'ویجت «مدیریت سوالات متداول» با چهار منبع داده و کنترل کامل رنگ، تایپوگرافی، کادر، سایه، فاصله و آیکون سفارشی.', 'code' => "منبع داده:\n• ورود دستی (فقط همین ویجت)\n• برگه / نوشته فعلی\n• دسته وبلاگ یا دسته محصول\n• شناسه سفارشی نوشته" ),
+						array( 'icon' => 'tile:api:ink', 'title' => 'REST API', 'file' => 'requests.http', 'desc' => 'برای فرانت‌اند جدا (هدلس). API فقط‌خواندنی است و داده عمومی FAQ را برمی‌گرداند.', 'code' => "GET /wp-json/wpfaq/v1/faq/123?type=post\nGET /wp-json/wpfaq/v1/faq/45?type=term\nGET /wp-json/wpfaq/v1/categories?taxonomy=product_cat" ),
 					),
 				),
 			),
@@ -337,7 +339,7 @@ function soalito_schema() {
 			'icon'   => 'dashicons-editor-ol',
 			'fields' => array(
 				array( 'id' => 'steps_kicker', 'type' => 'text', 'title' => 'برچسب کوچک', 'default' => 'راه‌اندازی در چند دقیقه' ),
-				array( 'id' => 'steps_title', 'type' => 'text', 'title' => 'عنوان', 'default' => 'از نصب تا اولین FAQ در صفحه' ),
+				array( 'id' => 'steps_title', 'type' => 'text', 'title' => 'عنوان', 'desc' => 'برای رنگی کردن بخشی از عنوان، آن را بین دو ستاره بگذارید: *متن*', 'default' => 'از نصب تا *اولین FAQ*' ),
 				array(
 					'id'      => 'steps_items',
 					'type'    => 'repeater',
@@ -363,7 +365,7 @@ function soalito_schema() {
 			'icon'   => 'dashicons-editor-table',
 			'fields' => array(
 				array( 'id' => 'matrix_kicker', 'type' => 'text', 'title' => 'برچسب کوچک', 'default' => 'شفاف و دقیق' ),
-				array( 'id' => 'matrix_title', 'type' => 'text', 'title' => 'عنوان', 'default' => 'کجا می‌توانید FAQ ثبت کنید؟' ),
+				array( 'id' => 'matrix_title', 'type' => 'text', 'title' => 'عنوان', 'desc' => 'برای رنگی کردن بخشی از عنوان، آن را بین دو ستاره بگذارید: *متن*', 'default' => 'FAQ را *کجا* ثبت کنید؟' ),
 				array( 'id' => 'matrix_note', 'type' => 'textarea', 'title' => 'یادداشت زیر جدول', 'default' => 'برای سؤال اختصاصی یک محصول تکی، از ورود دستی در ویجت المنتور یا یک برگه راهنما با شورت‌کد استفاده کنید.' ),
 				array(
 					'id'      => 'matrix_rows',
@@ -394,7 +396,7 @@ function soalito_schema() {
 			'icon'   => 'dashicons-cart',
 			'fields' => array(
 				array( 'id' => 'pricing_kicker', 'type' => 'text', 'title' => 'برچسب کوچک', 'default' => 'خرید امن از راست‌چین' ),
-				array( 'id' => 'pricing_title', 'type' => 'text', 'title' => 'عنوان', 'default' => 'یک‌بار بخرید، همیشه بروز بمانید' ),
+				array( 'id' => 'pricing_title', 'type' => 'text', 'title' => 'عنوان', 'desc' => 'برای رنگی کردن بخشی از عنوان، آن را بین دو ستاره بگذارید: *متن*', 'default' => 'یک‌بار بخرید، *همیشه* بروز بمانید' ),
 				array( 'id' => 'pricing_desc', 'type' => 'textarea', 'title' => 'توضیح', 'default' => 'خرید، دانلود، لایسنس و پشتیبانی از طریق مارکت رسمی راست‌چین انجام می‌شود.' ),
 				array( 'id' => 'price', 'type' => 'text', 'title' => 'قیمت', 'default' => '695,000' ),
 				array( 'id' => 'price_old', 'type' => 'text', 'title' => 'قیمت قبل از تخفیف (اختیاری)', 'default' => '' ),
@@ -459,7 +461,7 @@ function soalito_schema() {
 			'icon'   => 'dashicons-format-quote',
 			'fields' => array(
 				array( 'id' => 'reviews_kicker', 'type' => 'text', 'title' => 'برچسب کوچک', 'default' => 'تجربه خریداران' ),
-				array( 'id' => 'reviews_title', 'type' => 'text', 'title' => 'عنوان', 'default' => 'آن‌هایی که سوالیتو را نصب کرده‌اند' ),
+				array( 'id' => 'reviews_title', 'type' => 'text', 'title' => 'عنوان', 'desc' => 'برای رنگی کردن بخشی از عنوان، آن را بین دو ستاره بگذارید: *متن*', 'default' => 'آن‌هایی که *سوالیتو* را نصب کرده‌اند' ),
 				array(
 					'id'      => 'reviews_items',
 					'type'    => 'repeater',
@@ -488,7 +490,7 @@ function soalito_schema() {
 			'icon'   => 'dashicons-editor-help',
 			'fields' => array(
 				array( 'id' => 'presale_kicker', 'type' => 'text', 'title' => 'برچسب کوچک', 'default' => 'پیش از خرید بدانید' ),
-				array( 'id' => 'presale_title', 'type' => 'text', 'title' => 'عنوان', 'default' => 'سوالات متداول درباره خود سوالیتو' ),
+				array( 'id' => 'presale_title', 'type' => 'text', 'title' => 'عنوان', 'desc' => 'برای رنگی کردن بخشی از عنوان، آن را بین دو ستاره بگذارید: *متن*', 'default' => 'سوالات متداول *خود سوالیتو*' ),
 				array( 'id' => 'presale_schema', 'type' => 'switch', 'title' => 'تولید اسکیمای FAQPage برای همین بخش', 'default' => '1' ),
 				array(
 					'id'      => 'presale_items',
@@ -516,10 +518,13 @@ function soalito_schema() {
 			'title'  => 'دعوت به خرید پایانی',
 			'icon'   => 'dashicons-megaphone',
 			'fields' => array(
-				array( 'id' => 'cta_title', 'type' => 'text', 'title' => 'عنوان', 'default' => 'صفحه سوالات بعدی‌تان را همین امروز بسازید' ),
+				array( 'id' => 'cta_pre', 'type' => 'text', 'title' => 'خط کوچک بالای عنوان', 'default' => 'آماده‌اید؟' ),
+				array( 'id' => 'cta_title', 'type' => 'text', 'title' => 'عنوان', 'desc' => 'برای رنگی کردن بخشی از عنوان، آن را بین دو ستاره بگذارید: *متن*', 'default' => 'صفحه سوالات بعدی را *همین امروز* بسازید' ),
 				array( 'id' => 'cta_desc', 'type' => 'textarea', 'title' => 'توضیح', 'default' => 'سوالیتو را از راست‌چین بگیرید و ظرف چند دقیقه اولین FAQ را با اسکیمای گوگل منتشر کنید.' ),
-				array( 'id' => 'cta_btn_text', 'type' => 'text', 'title' => 'متن دکمه', 'default' => 'خرید سوالیتو' ),
-				array( 'id' => 'cta_icon', 'type' => 'icon', 'title' => 'آیکون سه‌بعدی', 'default' => 'swatch-orange' ),
+				array( 'id' => 'cta_btn_text', 'type' => 'text', 'title' => 'متن دکمه', 'default' => 'خرید سوالیتو از راست‌چین' ),
+				array( 'id' => 'cta_btn2_text', 'type' => 'text', 'title' => 'متن دکمه دوم', 'default' => 'دیدن ۱۴ استایل' ),
+				array( 'id' => 'cta_btn2_url', 'type' => 'text', 'title' => 'لینک دکمه دوم', 'default' => '#showcase' ),
+				array( 'id' => 'cta_icon', 'type' => 'icon', 'title' => 'آیکون سه‌بعدی اصلی', 'default' => 'palette-blue' ),
 			),
 		),
 

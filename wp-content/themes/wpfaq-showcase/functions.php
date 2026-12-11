@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SOALITO_VERSION', '4.0.0' );
+define( 'SOALITO_VERSION', '4.1.0' );
 define( 'SOALITO_DIR', get_template_directory() );
 define( 'SOALITO_URI', get_template_directory_uri() );
 
@@ -60,24 +60,29 @@ function soalito_assets() {
 add_action( 'wp_enqueue_scripts', 'soalito_assets' );
 
 /**
- * Preload the local variable font.
+ * Preload the two Peyda weights used above the fold (body + headings).
  */
 function soalito_preload_font() {
 	$custom = soalito_opt( 'font_woff2' );
-	$url    = $custom ? $custom : SOALITO_URI . '/assets/fonts/Vazirmatn-Variable.woff2';
-	echo '<link rel="preload" href="' . esc_url( $url ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
+	$urls   = $custom ? array( $custom ) : array(
+		SOALITO_URI . '/assets/fonts/peyda/peyda-400.woff2',
+		SOALITO_URI . '/assets/fonts/peyda/peyda-900.woff2',
+	);
+	foreach ( $urls as $url ) {
+		echo '<link rel="preload" href="' . esc_url( $url ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
+	}
 }
 add_action( 'wp_head', 'soalito_preload_font', 1 );
 
 /**
  * Design tokens from the settings panel → CSS variables.
+ * Peyda (9 weights) is declared in app.css; a custom WOFF2 from the panel overrides it.
  */
 function soalito_head_tokens() {
 	$p       = soalito_palette();
-	$font    = soalito_opt( 'font_name', 'Vazirmatn' );
+	$font    = soalito_opt( 'font_name', 'Peyda' );
 	$woff2   = soalito_opt( 'font_woff2' );
 	$css_url = soalito_opt( 'font_css_url' );
-	$default = SOALITO_URI . '/assets/fonts/Vazirmatn-Variable.woff2';
 
 	if ( $css_url ) {
 		echo '<link rel="stylesheet" href="' . esc_url( $css_url ) . '">' . "\n";
@@ -100,14 +105,14 @@ function soalito_head_tokens() {
 		'--radius'       => absint( soalito_opt( 'radius_base', 20 ) ) . 'px',
 		'--btn-radius'   => soalito_css_length( soalito_opt( 'btn_radius', '14px' ) ),
 		'--fs-base'      => absint( soalito_opt( 'base_font_size', 16 ) ) . 'px',
-		'--font'         => "'" . sanitize_text_field( $font ) . "', 'Vazirmatn', Tahoma, system-ui, sans-serif",
+		'--font'         => "'" . sanitize_text_field( $font ) . "', 'Peyda', Tahoma, system-ui, sans-serif",
 	);
 	echo "<style id=\"soalito-tokens\">\n";
-	if ( ! $css_url || $woff2 ) {
+	if ( $woff2 ) {
 		printf(
 			"@font-face{font-family:'%s';src:url('%s') format('woff2');font-weight:100 900;font-display:swap;}\n",
 			esc_attr( $font ),
-			esc_url( $woff2 ? $woff2 : $default )
+			esc_url( $woff2 )
 		);
 	}
 	echo ':root{';

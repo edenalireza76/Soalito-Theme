@@ -463,7 +463,8 @@
 		btn.addEventListener('click', function () {
 			var src = $(btn.getAttribute('data-copy-from'));
 			if (!src) return;
-			var text = src.textContent;
+			// innerText keeps one line per code line (lines are block spans).
+			var text = (src.innerText || src.textContent).replace(/\n{2,}/g, '\n');
 			var done = function () {
 				btn.classList.add('is-done');
 				if (label) label.textContent = 'کپی شد';

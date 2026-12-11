@@ -296,15 +296,40 @@ function soalito_href( $url ) {
 }
 
 /**
- * Section heading block.
+ * Escape a title and turn *marked* parts into a gradient highlight.
+ * Example: "یک‌بار بخرید، *همیشه* بروز بمانید".
+ */
+function soalito_rich( $text ) {
+	$safe = esc_html( (string) $text );
+	return preg_replace( '/\*([^*]+)\*/u', '<span class="hl">$1</span>', $safe );
+}
+
+/**
+ * Hand-drawn doodles used around titles.
+ */
+function soalito_doodle( $type ) {
+	$paths = array(
+		'zigzag'  => '<svg aria-hidden="true" focusable="false" viewBox="0 0 64 22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15 11 6l8 10 8-10 8 10 8-10 8 10 8-9"/></svg>',
+		'sparkle' => '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5c.7 5.4 3.6 8.3 9 9-5.4.7-8.3 3.6-9 9-.7-5.4-3.6-8.3-9-9 5.4-.7 8.3-3.6 9-9z"/></svg>',
+		'loop'    => '<svg aria-hidden="true" focusable="false" viewBox="0 0 70 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 30c10-2 18-10 16-18S8 6 12 16s20 16 30 10 14-18 24-16"/></svg>',
+	);
+	return isset( $paths[ $type ] ) ? $paths[ $type ] : '';
+}
+
+/**
+ * Section heading: small first line + large second line with an optional *highlight*.
  */
 function soalito_heading( $kicker, $title, $desc = '', $align = 'center', $dark = false ) {
 	?>
 	<header class="sec-head sec-head--<?php echo esc_attr( $align ); ?><?php echo $dark ? ' sec-head--dark' : ''; ?>" data-reveal>
-		<?php if ( $kicker ) : ?>
-			<p class="sec-kicker"><?php echo esc_html( $kicker ); ?></p>
-		<?php endif; ?>
-		<h2 class="sec-title"><?php echo esc_html( $title ); ?></h2>
+		<h2 class="sec-title">
+			<?php if ( $kicker ) : ?>
+				<span class="sec-title__pre"><?php echo soalito_doodle( 'sparkle' ); // phpcs:ignore ?><?php echo esc_html( $kicker ); ?></span>
+			<?php endif; ?>
+			<span class="sec-title__main"><?php echo soalito_rich( $title ); // phpcs:ignore -- escaped in soalito_rich(). ?></span>
+			<span class="sec-title__doodle sec-title__doodle--a" aria-hidden="true"><?php echo soalito_doodle( 'zigzag' ); // phpcs:ignore ?></span>
+			<span class="sec-title__doodle sec-title__doodle--b" aria-hidden="true"><?php echo soalito_doodle( 'sparkle' ); // phpcs:ignore ?></span>
+		</h2>
 		<?php if ( $desc ) : ?>
 			<p class="sec-desc"><?php echo esc_html( $desc ); ?></p>
 		<?php endif; ?>
