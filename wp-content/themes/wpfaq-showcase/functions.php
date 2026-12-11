@@ -1,143 +1,172 @@
 <?php
 /**
- * Theme setup and public assets.
+ * Soalito Landing — functions and definitions.
  *
- * @package MoghimWP_Sovalito
+ * @package Soalito
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MOGHIMWP_SOVALITO_VERSION', '2.0.0' );
+define( 'SOALITO_VERSION', '4.0.0' );
+define( 'SOALITO_DIR', get_template_directory() );
+define( 'SOALITO_URI', get_template_directory_uri() );
 
-require_once get_theme_file_path( '/inc/icons.php' );
-
-function moghimwp_sovalito_setup() {
-	load_theme_textdomain( 'moghimwp-sovalito', get_template_directory() . '/languages' );
-
-	add_theme_support( 'title-tag' );
-	add_theme_support( 'automatic-feed-links' );
-	add_theme_support( 'post-thumbnails' );
-	add_theme_support( 'responsive-embeds' );
-	add_theme_support( 'custom-logo', array(
-		'height'      => 84,
-		'width'       => 260,
-		'flex-height' => true,
-		'flex-width'  => true,
-	) );
-	add_theme_support( 'html5', array(
-		'search-form',
-		'comment-form',
-		'comment-list',
-		'gallery',
-		'caption',
-		'style',
-		'script',
-	) );
-
-	register_nav_menus(
-		array(
-			'primary' => __( 'منوی اصلی', 'moghimwp-sovalito' ),
-		)
-	);
-}
-add_action( 'after_setup_theme', 'moghimwp_sovalito_setup' );
-
-function moghimwp_sovalito_asset_version( $relative_path ) {
-	$file = get_theme_file_path( $relative_path );
-
-	return file_exists( $file ) ? (string) filemtime( $file ) : MOGHIMWP_SOVALITO_VERSION;
-}
+require_once SOALITO_DIR . '/inc/options-schema.php';
+require_once SOALITO_DIR . '/inc/helpers.php';
+require_once SOALITO_DIR . '/inc/icons.php';
+require_once SOALITO_DIR . '/inc/template-tags.php';
+require_once SOALITO_DIR . '/inc/options-panel.php';
+require_once SOALITO_DIR . '/inc/redux-bridge.php';
 
 /**
- * Styles are layered: tokens → base → components → sections.
- * Everything is local; the theme makes no third-party requests.
+ * Theme supports and menus.
  */
-function moghimwp_sovalito_enqueue_assets() {
-	$styles = array(
-		'moghimwp-sovalito-font'       => array( '/assets/css/font.css', array() ),
-		'moghimwp-sovalito-tokens'     => array( '/assets/css/tokens.css', array( 'moghimwp-sovalito-font' ) ),
-		'moghimwp-sovalito-base'       => array( '/assets/css/base.css', array( 'moghimwp-sovalito-tokens' ) ),
-		'moghimwp-sovalito-components' => array( '/assets/css/components.css', array( 'moghimwp-sovalito-base' ) ),
-		'moghimwp-sovalito-sections'   => array( '/assets/css/sections.css', array( 'moghimwp-sovalito-components' ) ),
-		'moghimwp-sovalito-faq'        => array( '/assets/css/faq.css', array( 'moghimwp-sovalito-tokens' ) ),
-	);
+function soalito_setup() {
+	load_theme_textdomain( 'soalito', SOALITO_DIR . '/languages' );
+	add_theme_support( 'title-tag' );
+	add_theme_support( 'post-thumbnails' );
+	add_theme_support( 'custom-logo', array( 'height' => 80, 'width' => 240, 'flex-height' => true, 'flex-width' => true ) );
+	add_theme_support( 'html5', array( 'search-form', 'gallery', 'caption', 'style', 'script' ) );
+	register_nav_menus( array( 'primary' => 'منوی اصلی هدر' ) );
+}
+add_action( 'after_setup_theme', 'soalito_setup' );
 
-	foreach ( $styles as $handle => $style ) {
-		wp_enqueue_style(
-			$handle,
-			get_theme_file_uri( $style[0] ),
-			$style[1],
-			moghimwp_sovalito_asset_version( $style[0] )
-		);
+/**
+ * Allow font + svg uploads for the settings panel media fields.
+ */
+function soalito_upload_mimes( $mimes ) {
+	$mimes['woff2'] = 'font/woff2';
+	$mimes['woff']  = 'font/woff';
+	$mimes['svg']   = 'image/svg+xml';
+	return $mimes;
+}
+add_filter( 'upload_mimes', 'soalito_upload_mimes' );
+
+/**
+ * Front-end assets.
+ */
+function soalito_asset_ver( $rel ) {
+	$file = SOALITO_DIR . $rel;
+	return SOALITO_VERSION . ( is_file( $file ) ? '.' . filemtime( $file ) : '' );
+}
+
+function soalito_assets() {
+	wp_enqueue_style( 'soalito-app', SOALITO_URI . '/assets/css/app.css', array(), soalito_asset_ver( '/assets/css/app.css' ) );
+	wp_enqueue_style( 'soalito-skins', SOALITO_URI . '/assets/css/faq-skins.css', array( 'soalito-app' ), soalito_asset_ver( '/assets/css/faq-skins.css' ) );
+	wp_enqueue_script( 'soalito-app', SOALITO_URI . '/assets/js/app.js', array(), soalito_asset_ver( '/assets/js/app.js' ), true );
+}
+add_action( 'wp_enqueue_scripts', 'soalito_assets' );
+
+/**
+ * Preload the local variable font.
+ */
+function soalito_preload_font() {
+	$custom = soalito_opt( 'font_woff2' );
+	$url    = $custom ? $custom : SOALITO_URI . '/assets/fonts/Vazirmatn-Variable.woff2';
+	echo '<link rel="preload" href="' . esc_url( $url ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
+}
+add_action( 'wp_head', 'soalito_preload_font', 1 );
+
+/**
+ * Design tokens from the settings panel → CSS variables.
+ */
+function soalito_head_tokens() {
+	$p       = soalito_palette();
+	$font    = soalito_opt( 'font_name', 'Vazirmatn' );
+	$woff2   = soalito_opt( 'font_woff2' );
+	$css_url = soalito_opt( 'font_css_url' );
+	$default = SOALITO_URI . '/assets/fonts/Vazirmatn-Variable.woff2';
+
+	if ( $css_url ) {
+		echo '<link rel="stylesheet" href="' . esc_url( $css_url ) . '">' . "\n";
 	}
 
-	$script_args = array(
-		'in_footer' => true,
-		'strategy'  => 'defer',
+	$vars = array(
+		'--brand'        => $p['brand'],
+		'--brand-strong' => $p['brand_strong'],
+		'--brand-bright' => $p['brand_bright'],
+		'--mint'         => $p['mint'],
+		'--ink'          => $p['ink'],
+		'--night'        => $p['night'],
+		'--night-2'      => $p['night_2'],
+		'--paper'        => $p['paper'],
+		'--text'         => $p['text'],
+		'--muted'        => $p['muted'],
+		'--sun'          => $p['sun'],
+		'--brand-rgb'    => soalito_hex_to_rgb( $p['brand'] ),
+		'--mint-rgb'     => soalito_hex_to_rgb( $p['mint'] ),
+		'--radius'       => absint( soalito_opt( 'radius_base', 20 ) ) . 'px',
+		'--btn-radius'   => soalito_css_length( soalito_opt( 'btn_radius', '14px' ) ),
+		'--fs-base'      => absint( soalito_opt( 'base_font_size', 16 ) ) . 'px',
+		'--font'         => "'" . sanitize_text_field( $font ) . "', 'Vazirmatn', Tahoma, system-ui, sans-serif",
 	);
-
-	wp_enqueue_script(
-		'moghimwp-sovalito-faq',
-		get_theme_file_uri( '/assets/js/faq.js' ),
-		array(),
-		moghimwp_sovalito_asset_version( '/assets/js/faq.js' ),
-		$script_args
-	);
-
-	wp_enqueue_script(
-		'moghimwp-sovalito-ui',
-		get_theme_file_uri( '/assets/js/ui.js' ),
-		array(),
-		moghimwp_sovalito_asset_version( '/assets/js/ui.js' ),
-		$script_args
-	);
-
-	if ( is_front_page() ) {
-		wp_enqueue_script(
-			'moghimwp-sovalito-showcase',
-			get_theme_file_uri( '/assets/js/showcase.js' ),
-			array( 'moghimwp-sovalito-faq' ),
-			moghimwp_sovalito_asset_version( '/assets/js/showcase.js' ),
-			$script_args
-		);
-	}
-}
-add_action( 'wp_enqueue_scripts', 'moghimwp_sovalito_enqueue_assets' );
-
-/** Preload the variable font: it is needed for the first paint of the hero heading (LCP). */
-function moghimwp_sovalito_preload_font() {
-	printf(
-		'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
-		esc_url( get_theme_file_uri( '/assets/fonts/Vazirmatn-Variable.woff2' ) )
-	);
-}
-add_action( 'wp_head', 'moghimwp_sovalito_preload_font', 1 );
-
-/** Fallback menu: every link points to a real section of the front page. */
-function moghimwp_sovalito_fallback_menu() {
-	$links = array(
-		'features' => __( 'امکانات', 'moghimwp-sovalito' ),
-		'demos'    => __( 'استایل‌ها', 'moghimwp-sovalito' ),
-		'compat'   => __( 'سازگاری', 'moghimwp-sovalito' ),
-	);
-
-	echo '<ul>';
-	foreach ( $links as $anchor => $label ) {
+	echo "<style id=\"soalito-tokens\">\n";
+	if ( ! $css_url || $woff2 ) {
 		printf(
-			'<li><a href="%1$s">%2$s</a></li>',
-			esc_url( home_url( '/#' . $anchor ) ),
-			esc_html( $label )
+			"@font-face{font-family:'%s';src:url('%s') format('woff2');font-weight:100 900;font-display:swap;}\n",
+			esc_attr( $font ),
+			esc_url( $woff2 ? $woff2 : $default )
 		);
 	}
-	echo '</ul>';
-}
-
-add_filter(
-	'body_class',
-	function ( $classes ) {
-		$classes[] = 'moghimwp-sovalito-theme';
-		return $classes;
+	echo ':root{';
+	foreach ( $vars as $k => $v ) {
+		echo esc_attr( $k ) . ':' . wp_strip_all_tags( $v ) . ';'; // phpcs:ignore WordPress.Security.EscapeOutput
 	}
-);
+	echo "}\n";
+	$custom_css = soalito_opt( 'custom_css' );
+	if ( $custom_css ) {
+		echo wp_strip_all_tags( $custom_css ) . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput
+	}
+	echo "</style>\n";
+
+	$head_code = soalito_opt( 'head_code' );
+	if ( $head_code ) {
+		echo $head_code . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput -- admin-provided code.
+	}
+}
+add_action( 'wp_head', 'soalito_head_tokens', 20 );
+
+/**
+ * Footer: custom JS + FAQPage JSON-LD for the pre-purchase FAQ.
+ */
+function soalito_footer_output() {
+	if ( soalito_opt( 'presale_schema' ) && soalito_section_enabled( 'presale' ) && is_front_page() ) {
+		$items  = soalito_rows( 'presale_items' );
+		$entity = array();
+		foreach ( $items as $it ) {
+			if ( empty( $it['q'] ) ) {
+				continue;
+			}
+			$entity[] = array(
+				'@type'          => 'Question',
+				'name'           => wp_strip_all_tags( $it['q'] ),
+				'acceptedAnswer' => array( '@type' => 'Answer', 'text' => wp_strip_all_tags( $it['a'] ) ),
+			);
+		}
+		if ( $entity ) {
+			echo '<script type="application/ld+json">' . wp_json_encode( array( '@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $entity ), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . "</script>\n";
+		}
+	}
+	$js = soalito_opt( 'custom_js' );
+	if ( $js ) {
+		echo '<script id="soalito-custom-js">' . $js . "</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput -- admin-provided code.
+	}
+}
+add_action( 'wp_footer', 'soalito_footer_output', 99 );
+
+/**
+ * Body classes driven by settings.
+ */
+function soalito_body_class( $classes ) {
+	$classes[] = 'soalito';
+	if ( soalito_opt( 'enable_reveal' ) ) {
+		$classes[] = 'has-reveal';
+	}
+	if ( soalito_opt( 'header_sticky' ) ) {
+		$classes[] = 'has-sticky-header';
+	}
+	return $classes;
+}
+add_filter( 'body_class', 'soalito_body_class' );

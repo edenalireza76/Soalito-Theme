@@ -1,14 +1,13 @@
 /*
-Theme Name: سوالیتو Showcase
-Theme URI: https://moghimwp.ir/
-Author: Alireza Moghimian
-Author URI: https://moghimwp.ir/
-Description: قالب نمایشی فارسی و راست‌چین برای معرفی سوالیتو، افزونه حرفه‌ای سوالات متداول وردپرس.
-Version: 2.0.0
+Theme Name: Soalito Landing — Pixi Edition
+Theme URI: https://www.rtl-theme.com/soalito-wordpress-plugin/
+Author: Pixi Team (Alireza Moghimian & Hooman Jamshidi)
+Description: لندینگ رسمی افزونه سوالیتو (مدیریت سوالات متداول وردپرس). طراحی ماژولار، پنل تنظیمات کامل، شوکیس زنده ۱۴ استایل، آیکون‌های سه‌بعدی و دکمه بازگشت به بالا.
+Version: 4.0.0
 Requires at least: 6.0
 Requires PHP: 7.4
-License: GNU General Public License v2 or later
-License URI: https://www.gnu.org/licenses/gpl-2.0.html
-Text Domain: moghimwp-sovalito
-Tags: rtl-language-support, one-column, custom-logo, custom-menu, featured-images
+License: GPLv2 or later
+Text Domain: soalito
 */
+
+/* استایل اصلی در assets/css/app.css قرار دارد. */
