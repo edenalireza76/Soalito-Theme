@@ -1,5 +1,5 @@
 === Soalito Landing — Pixi Edition ===
-Version: 4.1.0
+Version: 4.2.0
 Requires at least: 6.0
 Requires PHP: 7.4
 License: GPLv2 or later
@@ -20,6 +20,10 @@ template-parts/          هر بخش لندینگ یک فایل جدا
 assets/css/app.css       سیستم طراحی و چیدمان
 assets/css/faq-skins.css ۱۴ استایل، ۱۰ طرح رنگ، ۳ اندازه و ۵ آیکون ویجت FAQ
 assets/img/3d/           آیکون‌های سه‌بعدی WebP
+
+== نمادک (Favicon) ==
+فایل‌ها در assets/img/brand: soalito-mark.svg (نماد سه‌بعدی)، favicon.svg، favicon.ico، apple-touch-icon.png.
+اگر در «سفارشی‌سازی ← هویت سایت» نماد سایت تنظیم کنید، نماد وردپرس جایگزین نمادک قالب می‌شود.
 
 == فونت ==
 فونت پیدا (Peyda) در ۹ وزن داخل assets/fonts/peyda قرار دارد. پیدا یک فونت تجاری است؛ کد لایسنس خود را در FontLicense.txt همان پوشه وارد کنید.

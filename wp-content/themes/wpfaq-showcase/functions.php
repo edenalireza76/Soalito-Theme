@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SOALITO_VERSION', '4.1.0' );
+define( 'SOALITO_VERSION', '4.2.0' );
 define( 'SOALITO_DIR', get_template_directory() );
 define( 'SOALITO_URI', get_template_directory_uri() );
 
@@ -73,6 +73,23 @@ function soalito_preload_font() {
 	}
 }
 add_action( 'wp_head', 'soalito_preload_font', 1 );
+
+/**
+ * Favicon + touch icon from the theme's brand mark.
+ * Skipped when a Site Icon is set in Appearance → Customize → Site Identity.
+ */
+function soalito_site_icons() {
+	if ( function_exists( 'has_site_icon' ) && has_site_icon() ) {
+		return;
+	}
+	$u = SOALITO_URI . '/assets/img/brand/';
+	echo '<link rel="icon" href="' . esc_url( $u . 'favicon.ico' ) . '" sizes="48x48">' . "\n";
+	echo '<link rel="icon" href="' . esc_url( $u . 'favicon.svg' ) . '" type="image/svg+xml">' . "\n";
+	echo '<link rel="apple-touch-icon" href="' . esc_url( $u . 'apple-touch-icon.png' ) . '">' . "\n";
+}
+add_action( 'wp_head', 'soalito_site_icons', 2 );
+add_action( 'admin_head', 'soalito_site_icons' );
+add_action( 'login_head', 'soalito_site_icons' );
 
 /**
  * Design tokens from the settings panel → CSS variables.

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+	<title>سوالیتو</title>
+	<defs>
+		<linearGradient id="t" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0" stop-color="#2FCCAF"/>
+			<stop offset=".5" stop-color="#14998A"/>
+			<stop offset="1" stop-color="#0B6B61"/>
+		</linearGradient>
+	</defs>
+	<rect width="64" height="64" rx="16" fill="url(#t)"/>
+	<path d="M24 12H42A11 11 0 0 1 53 23V34A11 11 0 0 1 42 45H27L15 53L18 43.5A11 11 0 0 1 13 34V23A11 11 0 0 1 24 12Z" fill="#fff"/>
+	<g transform="translate(66 0) scale(-1 1)">
+		<path d="M27.5 23.5C27.5 20 30 17.5 33.5 17.5C37 17.5 39.5 20 39.5 23C39.5 26 37.5 27.3 35.6 28.5C34 29.5 33 30.7 33 33" fill="none" stroke="#0E7F72" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+		<circle cx="33" cy="39" r="2.7" fill="#0E7F72"/>
+	</g>
+	<path d="M53 4C53.8 9.4 55.6 11.2 61 12C55.6 12.8 53.8 14.6 53 20C52.2 14.6 50.4 12.8 45 12C50.4 11.2 52.2 9.4 53 4Z" fill="#F7B649" stroke="#0E7F72" stroke-width="1.6" stroke-linejoin="round" paint-order="stroke"/>
+</svg>

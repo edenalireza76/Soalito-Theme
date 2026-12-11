@@ -350,7 +350,7 @@ function soalito_panel_render() {
 	<div class="wrap so-wrap" dir="rtl">
 		<header class="so-top">
 			<div class="so-top__brand">
-				<img src="<?php echo esc_url( SOALITO_URI . '/assets/img/3d/swatch-teal.webp' ); ?>" alt="" width="48" height="48">
+				<img src="<?php echo esc_url( SOALITO_URI . '/assets/img/3d/soalito-mark.webp' ); ?>" alt="" width="48" height="48">
 				<div>
 					<h1>تنظیمات قالب سوالیتو</h1>
 					<p>نسخه <?php echo esc_html( SOALITO_VERSION ); ?> · همه متن‌ها، رنگ‌ها، آیکون‌ها و چیدمان لندینگ</p>

@@ -18,7 +18,7 @@ $trust = soalito_rows( 'trust_items' );
 		<div class="price-card" data-reveal>
 			<div class="price-card__info">
 				<div class="price-card__product">
-					<?php echo soalito_icon3d( soalito_opt( 'logo_icon', 'tile:question:teal' ), 'lg' ); // phpcs:ignore ?>
+					<?php echo soalito_icon3d( soalito_opt( 'logo_icon', 'soalito-mark' ), 'lg' ); // phpcs:ignore ?>
 					<div>
 						<h3><?php echo esc_html( soalito_opt( 'brand_name' ) ); ?></h3>
 						<p><?php echo esc_html( soalito_opt( 'brand_tagline' ) ); ?></p>

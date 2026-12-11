@@ -71,6 +71,7 @@ function soalito_glyph( $name, $class = '' ) {
  */
 function soalito_icon_images() {
 	return array(
+		'soalito-mark'  => 'نمادک سوالیتو',
 		'swatch-orange' => 'پالت نارنجی',
 		'swatch-teal'   => 'پالت فیروزه‌ای',
 		'layout-purple' => 'چیدمان بنفش',

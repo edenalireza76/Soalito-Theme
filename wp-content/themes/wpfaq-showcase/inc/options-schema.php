@@ -55,7 +55,7 @@ function soalito_schema() {
 				array( 'id' => 'brand_name', 'type' => 'text', 'title' => 'نام برند', 'default' => 'سوالیتو' ),
 				array( 'id' => 'brand_tagline', 'type' => 'text', 'title' => 'زیرعنوان برند', 'default' => 'افزونه سوالات متداول وردپرس' ),
 				array( 'id' => 'logo_img', 'type' => 'media', 'title' => 'تصویر لوگو', 'desc' => 'اگر خالی باشد، لوگوی متنی با آیکون سه‌بعدی نمایش داده می‌شود.', 'default' => '' ),
-				array( 'id' => 'logo_icon', 'type' => 'icon', 'title' => 'آیکون لوگوی متنی', 'default' => 'tile:question:teal' ),
+				array( 'id' => 'logo_icon', 'type' => 'icon', 'title' => 'آیکون لوگوی متنی', 'default' => 'soalito-mark' ),
 				array( 'id' => 'rtl_buy_link', 'type' => 'text', 'title' => 'لینک خرید در راست‌چین', 'default' => 'https://www.rtl-theme.com/soalito-wordpress-plugin/' ),
 				array( 'id' => 'docs_link', 'type' => 'text', 'title' => 'لینک راهنمای کامل (PDF یا صفحه آموزش)', 'default' => '' ),
 				array( 'id' => 'support_link', 'type' => 'text', 'title' => 'لینک پشتیبانی / ثبت تیکت', 'default' => 'https://www.rtl-theme.com/soalito-wordpress-plugin/' ),

@@ -128,7 +128,7 @@ function soalito_logo() {
 	if ( $img ) {
 		echo '<img class="brand__img" src="' . esc_url( $img ) . '" alt="' . esc_attr( $name ) . '">';
 	} else {
-		echo soalito_icon3d( soalito_opt( 'logo_icon', 'tile:question:teal' ), 'xs' ); // phpcs:ignore
+		echo soalito_icon3d( soalito_opt( 'logo_icon', 'soalito-mark' ), 'xs' ); // phpcs:ignore
 		echo '<span class="brand__text"><strong>' . esc_html( $name ) . '</strong>';
 		$tag = soalito_opt( 'brand_tagline' );
 		if ( $tag ) {
