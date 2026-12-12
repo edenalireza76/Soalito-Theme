@@ -25,6 +25,7 @@ function soalito_section_catalog() {
 		'features'  => 'ویژگی‌ها',
 		'methods'   => 'جاهای نمایش FAQ',
 		'steps'     => 'مراحل شروع',
+		'iran'      => 'ساخت ایران',
 		'reviews'   => 'نظرات مشتریان',
 		'pricing'   => 'باکس قیمت و خرید',
 		'presale'   => 'سوالات پیش از خرید',
@@ -141,7 +142,7 @@ function soalito_schema() {
 			'title'  => 'هیرو',
 			'icon'   => 'dashicons-star-filled',
 			'fields' => array(
-				array( 'id' => 'hero_badge', 'type' => 'text', 'title' => 'نشان بالای تیتر', 'default' => 'محصول رسمی راست‌چین' ),
+				array( 'id' => 'hero_badge', 'type' => 'text', 'title' => 'نشان بالای تیتر', 'default' => 'ساخت ایران، توسط برنامه‌نویسان ایرانی' ),
 				array( 'id' => 'hero_title_a', 'type' => 'text', 'title' => 'تیتر – بخش اول', 'default' => 'سوالات متداول سایتت را' ),
 				array( 'id' => 'hero_title_hl', 'type' => 'text', 'title' => 'تیتر – بخش برجسته', 'default' => 'یک‌بار بنویس،' ),
 				array( 'id' => 'hero_title_b', 'type' => 'text', 'title' => 'تیتر – بخش پایانی', 'default' => 'هر جا خواستی نشان بده' ),
@@ -156,6 +157,7 @@ function soalito_schema() {
 					'title'   => 'نکات زیر دکمه‌ها',
 					'fields'  => array( array( 'id' => 'text', 'type' => 'text', 'title' => 'متن' ) ),
 					'default' => array(
+						array( 'text' => '۱۰۰٪ ایرانی' ),
 						array( 'text' => '۶ ماه پشتیبانی رایگان' ),
 						array( 'text' => 'ضمانت بازگشت وجه' ),
 						array( 'text' => 'بروزرسانی مادام‌العمر' ),
@@ -400,18 +402,13 @@ function soalito_schema() {
 				array(
 					'id'      => 'price_meta',
 					'type'    => 'repeater',
-					'title'   => 'مشخصات محصول (جدول کنار قیمت)',
+					'title'   => 'مشخصات محصول زیر دکمه خرید (اختیاری)',
+					'desc'    => 'خالی بماند تا باکس قیمت ساده بماند. در صورت نیاز ردیف اضافه کنید.',
 					'fields'  => array(
 						array( 'id' => 'label', 'type' => 'text', 'title' => 'عنوان' ),
 						array( 'id' => 'value', 'type' => 'text', 'title' => 'مقدار' ),
 					),
-					'default' => array(
-						array( 'label' => 'نسخه فعلی', 'value' => '1.1.0' ),
-						array( 'label' => 'تاریخ انتشار', 'value' => '09 مهر 1405' ),
-						array( 'label' => 'سازگاری PHP', 'value' => '7.4 تا 8.1' ),
-						array( 'label' => 'پیش‌نیاز', 'value' => 'ionCube Loader' ),
-						array( 'label' => 'سازنده', 'value' => 'تیم پیکسی' ),
-					),
+					'default' => array(),
 				),
 				array(
 					'id'      => 'price_includes',
@@ -443,6 +440,37 @@ function soalito_schema() {
 						array( 'icon' => 'tile:refresh:orange', 'text' => 'ضمانت بازگشت وجه' ),
 						array( 'icon' => 'tile:headset:blue', 'text' => 'پشتیبانی کامل' ),
 						array( 'icon' => 'tile:doc:purple', 'text' => 'فایل راهنما' ),
+					),
+				),
+			),
+		),
+
+		/* ------------------------------------------------------------------ */
+		array(
+			'id'     => 'iran',
+			'title'  => 'ساخت ایران',
+			'icon'   => 'dashicons-flag',
+			'fields' => array(
+				array( 'id' => 'iran_kicker', 'type' => 'text', 'title' => 'برچسب کوچک', 'default' => 'ساخته‌شده در ایران' ),
+				array( 'id' => 'iran_title', 'type' => 'text', 'title' => 'عنوان', 'desc' => 'برای رنگی کردن بخشی از عنوان، آن را بین دو ستاره بگذارید: *متن*', 'default' => 'یک محصول *کاملاً ایرانی*' ),
+				array( 'id' => 'iran_desc', 'type' => 'textarea', 'title' => 'توضیح', 'default' => 'سوالیتو از اولین خط کد تا پشتیبانی، توسط برنامه‌نویسان ایرانی تیم پیکسی طراحی و توسعه داده شده؛ برای سایت‌های فارسی و نیازهای واقعی کسب‌وکارهای ایرانی.' ),
+				array( 'id' => 'iran_badge_title', 'type' => 'text', 'title' => 'متن نشان', 'default' => 'ساخت ایران' ),
+				array( 'id' => 'iran_badge_text', 'type' => 'text', 'title' => 'زیرنویس نشان', 'default' => 'طراحی و توسعه: تیم پیکسی' ),
+				array( 'id' => 'iran_stamp', 'type' => 'text', 'title' => 'متن مهر چرخان', 'default' => 'توسعه‌یافته توسط برنامه‌نویسان ایرانی ✦ ساخت ایران ✦ ' ),
+				array(
+					'id'      => 'iran_points',
+					'type'    => 'repeater',
+					'title'   => 'نکته‌ها',
+					'fields'  => array(
+						array( 'id' => 'icon', 'type' => 'icon', 'title' => 'آیکون' ),
+						array( 'id' => 'title', 'type' => 'text', 'title' => 'عنوان' ),
+						array( 'id' => 'desc', 'type' => 'textarea', 'title' => 'توضیح' ),
+					),
+					'default' => array(
+						array( 'icon' => 'tile:headset:teal', 'title' => 'پشتیبانی فارسی', 'desc' => 'پاسخ را از همان برنامه‌نویسانی می‌گیرید که افزونه را ساخته‌اند.' ),
+						array( 'icon' => 'tile:type:blue', 'title' => 'از اول برای فارسی', 'desc' => 'راست‌چین، اعداد فارسی و فونت فارسی از روز اول در طراحی بوده‌اند.' ),
+						array( 'icon' => 'tile:doc:purple', 'title' => 'راهنمای کامل فارسی', 'desc' => 'راهنمای ۱۹ صفحه‌ای، از نصب تا تنظیمات پیشرفته.' ),
+						array( 'icon' => 'tile:cart:orange', 'title' => 'خرید ریالی و قسطی', 'desc' => 'پرداخت با کارت بانکی از راست‌چین، بدون دردسر ارز.' ),
 					),
 				),
 			),
@@ -528,7 +556,7 @@ function soalito_schema() {
 			'title'  => 'فوتر',
 			'icon'   => 'dashicons-align-wide',
 			'fields' => array(
-				array( 'id' => 'footer_about', 'type' => 'html', 'title' => 'درباره تیم', 'default' => 'سوالیتو محصول <strong>تیم پیکسی (Pixi)</strong> است؛ تیمی با بیش از ۱۵ سال تجربه در توسعه قالب و افزونه وردپرس که روی سرعت، سئوی تکنیکال و تجربه کاربری فارسی تمرکز دارد.' ),
+				array( 'id' => 'footer_about', 'type' => 'html', 'title' => 'درباره تیم', 'default' => 'سوالیتو محصول <strong>تیم ایرانی پیکسی (Pixi)</strong> است؛ تیمی از برنامه‌نویسان ایرانی با بیش از ۱۵ سال تجربه در توسعه قالب و افزونه وردپرس که روی سرعت، سئوی تکنیکال و تجربه کاربری فارسی تمرکز دارد.' ),
 				array( 'id' => 'footer_col1_title', 'type' => 'text', 'title' => 'عنوان ستون ۱', 'default' => 'دسترسی سریع' ),
 				array(
 					'id'      => 'footer_col1',
@@ -592,7 +620,7 @@ function soalito_schema() {
 			'icon'   => 'dashicons-admin-tools',
 			'fields' => array(
 				array( 'id' => 'btt_on', 'type' => 'switch', 'title' => 'دکمه بازگشت به بالا', 'default' => '1' ),
-				array( 'id' => 'btt_style', 'type' => 'select', 'title' => 'سبک دکمه', 'options' => array( 'clay' => 'سه‌بعدی با حلقه پیشرفت', 'glass' => 'شیشه‌ای', 'minimal' => 'ساده' ), 'default' => 'clay' ),
+				array( 'id' => 'btt_style', 'type' => 'select', 'title' => 'سبک دکمه', 'options' => array( 'clay' => 'سه‌بعدی، با اسکرول پر می‌شود', 'glass' => 'شیشه‌ای', 'minimal' => 'ساده' ), 'default' => 'clay' ),
 				array( 'id' => 'btt_side', 'type' => 'select', 'title' => 'جایگاه', 'options' => array( 'left' => 'پایین چپ', 'right' => 'پایین راست' ), 'default' => 'left' ),
 				array( 'id' => 'btt_offset', 'type' => 'number', 'title' => 'نمایش بعد از اسکرول (px)', 'default' => '600' ),
 				array( 'id' => 'mobile_bar', 'type' => 'switch', 'title' => 'نوار خرید چسبان در موبایل', 'default' => '1' ),

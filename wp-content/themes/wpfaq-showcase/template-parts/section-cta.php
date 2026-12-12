@@ -42,10 +42,10 @@ $points = soalito_rows( 'hero_points' );
 			<div class="cta__art" aria-hidden="true">
 				<span class="cta__ring"></span>
 				<span class="cta__icon cta__icon--main"><?php echo soalito_icon3d( soalito_opt( 'cta_icon', 'palette-blue' ), 'xl' ); // phpcs:ignore ?></span>
-				<span class="cta__icon cta__icon--a"><?php echo soalito_icon3d( 'woocommerce', 'lg' ); // phpcs:ignore ?></span>
-				<span class="cta__icon cta__icon--b"><?php echo soalito_icon3d( 'elementor', 'md' ); // phpcs:ignore ?></span>
-				<span class="cta__icon cta__icon--c"><?php echo soalito_icon3d( 'swatch-orange', 'md' ); // phpcs:ignore ?></span>
-				<span class="cta__icon cta__icon--d"><?php echo soalito_icon3d( 'rankmath', 'sm' ); // phpcs:ignore ?></span>
+				<span class="cta__icon cta__icon--a" data-parallax="0.12"><?php echo soalito_icon3d( 'woocommerce', 'lg' ); // phpcs:ignore ?></span>
+				<span class="cta__icon cta__icon--b" data-parallax="-0.1"><?php echo soalito_icon3d( 'elementor', 'md' ); // phpcs:ignore ?></span>
+				<span class="cta__icon cta__icon--c" data-parallax="0.18"><?php echo soalito_icon3d( 'swatch-orange', 'md' ); // phpcs:ignore ?></span>
+				<span class="cta__icon cta__icon--d" data-parallax="-0.14"><?php echo soalito_icon3d( 'rankmath', 'sm' ); // phpcs:ignore ?></span>
 				<span class="cta__note"><span class="cta__note-ic"><?php echo soalito_glyph( 'check' ); // phpcs:ignore ?></span>پاسخ با یک کلیک</span>
 				<span class="cta__doodle"><?php echo soalito_doodle( 'loop' ); // phpcs:ignore ?></span>
 			</div>

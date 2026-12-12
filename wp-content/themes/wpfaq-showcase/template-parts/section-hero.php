@@ -18,7 +18,7 @@ $schemes  = soalito_faq_schemes();
 	<div class="wrap hero__layout">
 		<div class="hero__copy">
 			<?php if ( soalito_opt( 'hero_badge' ) ) : ?>
-				<p class="pill pill--live" data-reveal><span class="pill__dot" aria-hidden="true"></span><?php echo esc_html( soalito_opt( 'hero_badge' ) ); ?></p>
+				<p class="pill pill--iran" data-reveal><span class="flag-mini" aria-hidden="true"><i></i><i></i><i></i></span><?php echo esc_html( soalito_opt( 'hero_badge' ) ); ?></p>
 			<?php endif; ?>
 
 			<h1 class="hero__title" id="hero-title" data-reveal>
@@ -54,10 +54,10 @@ $schemes  = soalito_faq_schemes();
 		<div class="hero__stage" data-reveal>
 			<?php if ( soalito_opt( 'hero_float_icons' ) ) : ?>
 				<div class="hero__floats" aria-hidden="true">
-					<span class="float float--1"><?php echo soalito_icon3d( 'palette-blue', 'lg' ); // phpcs:ignore ?></span>
-					<span class="float float--2"><?php echo soalito_icon3d( 'woocommerce', 'md' ); // phpcs:ignore ?></span>
-					<span class="float float--3"><?php echo soalito_icon3d( 'elementor', 'md' ); // phpcs:ignore ?></span>
-					<span class="float float--4"><?php echo soalito_icon3d( 'swatch-orange', 'sm' ); // phpcs:ignore ?></span>
+					<span class="float float--1" data-parallax="0.14"><?php echo soalito_icon3d( 'palette-blue', 'lg' ); // phpcs:ignore ?></span>
+					<span class="float float--2" data-parallax="-0.1"><?php echo soalito_icon3d( 'woocommerce', 'md' ); // phpcs:ignore ?></span>
+					<span class="float float--3" data-parallax="0.2"><?php echo soalito_icon3d( 'elementor', 'md' ); // phpcs:ignore ?></span>
+					<span class="float float--4" data-parallax="-0.16"><?php echo soalito_icon3d( 'swatch-orange', 'sm' ); // phpcs:ignore ?></span>
 				</div>
 			<?php endif; ?>
 

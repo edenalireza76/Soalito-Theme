@@ -23,8 +23,34 @@
 					revealIO.unobserve(e.target);
 				}
 			});
-		}, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-		$$('[data-reveal]').forEach(function (el) { revealIO.observe(el); });
+		}, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+		$$('[data-reveal], [data-inview]').forEach(function (el) { revealIO.observe(el); });
+	}
+
+	/* ------------------------------------------------------------------
+	 * Parallax: elements with data-parallax="speed" drift as they cross
+	 * the viewport. Uses the `translate` property so their own transform
+	 * animations (bob, tilt) keep running.
+	 * ------------------------------------------------------------------ */
+	var parallaxEls = reduceMotion ? [] : $$('[data-parallax]');
+	var parallaxTick = false;
+	function runParallax() {
+		var vh = window.innerHeight;
+		parallaxEls.forEach(function (el) {
+			var r = el.getBoundingClientRect();
+			if (r.bottom < -200 || r.top > vh + 200) return;
+			var speed = parseFloat(el.getAttribute('data-parallax')) || 0;
+			var offset = (r.top + r.height / 2 - vh / 2) * speed;
+			el.style.translate = '0 ' + offset.toFixed(1) + 'px';
+		});
+		parallaxTick = false;
+	}
+	if (parallaxEls.length) {
+		window.addEventListener('scroll', function () {
+			if (!parallaxTick) { parallaxTick = true; window.requestAnimationFrame(runParallax); }
+		}, { passive: true });
+		window.addEventListener('resize', runParallax);
+		runParallax();
 	}
 
 	/* ------------------------------------------------------------------

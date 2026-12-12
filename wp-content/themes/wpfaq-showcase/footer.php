@@ -70,8 +70,10 @@ $socials = soalito_rows( 'socials' );
 
 <?php if ( soalito_opt( 'btt_on' ) ) : ?>
 	<button type="button" class="to-top to-top--<?php echo esc_attr( soalito_opt( 'btt_style', 'clay' ) ); ?> to-top--<?php echo esc_attr( soalito_opt( 'btt_side', 'left' ) ); ?>" data-to-top data-offset="<?php echo absint( soalito_opt( 'btt_offset', 600 ) ); ?>" aria-label="بازگشت به بالای صفحه">
-		<svg class="to-top__ring" viewBox="0 0 60 60" aria-hidden="true"><circle class="to-top__track" cx="30" cy="30" r="27"/><circle class="to-top__bar" cx="30" cy="30" r="27" pathLength="100" data-to-top-bar/></svg>
-		<span class="to-top__cap"><?php echo soalito_glyph( 'arrow-up' ); // phpcs:ignore ?></span>
+		<span class="to-top__cap">
+			<span class="to-top__liquid" aria-hidden="true"><span class="to-top__wave"></span></span>
+			<?php echo soalito_glyph( 'arrow-up' ); // phpcs:ignore ?>
+		</span>
 	</button>
 <?php endif; ?>
 

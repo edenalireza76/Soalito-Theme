@@ -320,7 +320,7 @@ function soalito_rich( $text ) {
  */
 function soalito_doodle( $type ) {
 	$paths = array(
-		'zigzag'  => '<svg aria-hidden="true" focusable="false" viewBox="0 0 64 22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15 11 6l8 10 8-10 8 10 8-10 8 10 8-9"/></svg>',
+		'zigzag'  => '<svg aria-hidden="true" focusable="false" viewBox="0 0 64 22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path pathLength="100" d="M3 15 11 6l8 10 8-10 8 10 8-10 8 10 8-9"/></svg>',
 		'sparkle' => '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5c.7 5.4 3.6 8.3 9 9-5.4.7-8.3 3.6-9 9-.7-5.4-3.6-8.3-9-9 5.4-.7 8.3-3.6 9-9z"/></svg>',
 		'loop'    => '<svg aria-hidden="true" focusable="false" viewBox="0 0 70 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 30c10-2 18-10 16-18S8 6 12 16s20 16 30 10 14-18 24-16"/></svg>',
 	);
