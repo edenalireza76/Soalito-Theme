@@ -22,14 +22,14 @@ function soalito_section_catalog() {
 		'hero'      => 'هیرو (معرفی اصلی)',
 		'compat'    => 'سازگاری با ابزارها',
 		'showcase'  => 'شوکیس زنده ۱۴ استایل',
-		'features'  => 'ویژگی‌ها (بنتو)',
-		'methods'   => 'روش‌های نمایش و کد',
+		'features'  => 'ویژگی‌ها',
+		'methods'   => 'جاهای نمایش FAQ',
 		'steps'     => 'مراحل شروع',
-		'matrix'    => 'جدول پشتیبانی محتوا',
-		'pricing'   => 'باکس قیمت و خرید',
 		'reviews'   => 'نظرات مشتریان',
+		'pricing'   => 'باکس قیمت و خرید',
 		'presale'   => 'سوالات پیش از خرید',
 		'cta'       => 'دعوت به خرید پایانی',
+		'matrix'    => 'جدول پشتیبانی محتوا',
 	);
 }
 
@@ -41,7 +41,7 @@ function soalito_schema() {
 
 	$sections_default = array();
 	foreach ( array_keys( soalito_section_catalog() ) as $k ) {
-		$sections_default[] = array( 'key' => $k, 'on' => '1' );
+		$sections_default[] = array( 'key' => $k, 'on' => 'matrix' === $k ? '0' : '1' );
 	}
 
 	$schema = array(
@@ -92,7 +92,7 @@ function soalito_schema() {
 				array( 'id' => 'c_night', 'type' => 'color', 'title' => 'پس‌زمینه بخش‌های تیره', 'default' => '#06201F' ),
 				array( 'id' => 'c_night_2', 'type' => 'color', 'title' => 'کارت‌های تیره', 'default' => '#0C2F2D' ),
 				array( 'id' => 'c_sun', 'type' => 'color', 'title' => 'رنگ گرم (ستاره و نشان تخفیف)', 'default' => '#F2A93B' ),
-				array( 'id' => 'radius_base', 'type' => 'number', 'title' => 'گردی گوشه کارت‌ها (px)', 'default' => '22' ),
+				array( 'id' => 'radius_base', 'type' => 'number', 'title' => 'گردی گوشه کارت‌ها (px)', 'default' => '24' ),
 				array( 'id' => 'btn_radius', 'type' => 'text', 'title' => 'گردی گوشه دکمه‌ها', 'desc' => 'مثلاً 14px یا 999px برای کپسولی', 'default' => '14px' ),
 				array( 'id' => 'font_name', 'type' => 'text', 'title' => 'نام خانواده فونت', 'default' => 'Peyda' ),
 				array( 'id' => 'font_woff2', 'type' => 'media', 'title' => 'فایل فونت WOFF2 سفارشی', 'desc' => 'خالی = فونت پیدا (۹ وزن، محلی داخل قالب).', 'default' => '' ),
@@ -141,11 +141,11 @@ function soalito_schema() {
 			'title'  => 'هیرو',
 			'icon'   => 'dashicons-star-filled',
 			'fields' => array(
-				array( 'id' => 'hero_badge', 'type' => 'text', 'title' => 'نشان بالای تیتر', 'default' => 'نسخه ۱.۱.۰ · محصول رسمی راست‌چین' ),
+				array( 'id' => 'hero_badge', 'type' => 'text', 'title' => 'نشان بالای تیتر', 'default' => 'محصول رسمی راست‌چین' ),
 				array( 'id' => 'hero_title_a', 'type' => 'text', 'title' => 'تیتر – بخش اول', 'default' => 'سوالات متداول سایتت را' ),
 				array( 'id' => 'hero_title_hl', 'type' => 'text', 'title' => 'تیتر – بخش برجسته', 'default' => 'یک‌بار بنویس،' ),
 				array( 'id' => 'hero_title_b', 'type' => 'text', 'title' => 'تیتر – بخش پایانی', 'default' => 'هر جا خواستی نشان بده' ),
-				array( 'id' => 'hero_desc', 'type' => 'html', 'title' => 'توضیح هیرو', 'default' => 'سوالیتو FAQ هر نوشته، برگه، دسته وبلاگ و دسته محصول ووکامرس را کنار همان محتوا ذخیره می‌کند و با <strong>۱۴ استایل آماده</strong>، شورت‌کد، بلوک گوتنبرگ، ویجت المنتور و اسکیمای خودکار گوگل نمایش می‌دهد.' ),
+				array( 'id' => 'hero_desc', 'type' => 'html', 'title' => 'توضیح هیرو', 'default' => 'سوالیتو FAQ هر نوشته، برگه، دسته وبلاگ و دسته محصول ووکامرس را کنار همان محتوا ذخیره می‌کند و با <strong>۱۴ استایل آماده</strong> در بلوک گوتنبرگ، ویجت المنتور یا به‌صورت خودکار نمایش می‌دهد.' ),
 				array( 'id' => 'hero_btn1_text', 'type' => 'text', 'title' => 'دکمه اصلی', 'default' => 'خرید و دانلود از راست‌چین' ),
 				array( 'id' => 'hero_btn1_url', 'type' => 'text', 'title' => 'لینک دکمه اصلی', 'desc' => 'خالی = لینک خرید راست‌چین', 'default' => '' ),
 				array( 'id' => 'hero_btn2_text', 'type' => 'text', 'title' => 'دکمه دوم', 'default' => 'دیدن ۱۴ استایل زنده' ),
@@ -173,7 +173,7 @@ function soalito_schema() {
 					'default' => array(
 						array( 'icon' => 'palette-blue', 'num' => '14', 'label' => 'استایل آماده برای هر سلیقه' ),
 						array( 'icon' => 'swatch-orange', 'num' => '10', 'label' => 'طیف رنگی هماهنگ با برند' ),
-						array( 'icon' => 'layout-purple', 'num' => '5', 'label' => 'مسیر نمایش از یک داده' ),
+						array( 'icon' => 'tile:headset:blue', 'num' => '6', 'label' => 'ماه پشتیبانی رایگان' ),
 						array( 'icon' => 'swatch-teal', 'num' => '4', 'label' => 'محل ثبت FAQ در سایت' ),
 					),
 				),
@@ -258,7 +258,7 @@ function soalito_schema() {
 					),
 					'default' => array(
 						array( 'q' => 'سوالیتو برای چه نوع محتوایی مناسب است؟', 'a' => 'برای <strong>نوشته‌ها، برگه‌ها، دسته‌های وبلاگ و دسته‌های محصول ووکامرس</strong> می‌توانید FAQ ثبت کنید و همان داده را در مسیرهای مختلف نمایش دهید.' ),
-						array( 'q' => 'آیا باید FAQ را برای هر صفحه دوباره بسازم؟', 'a' => 'خیر. FAQ یک‌بار روی نوشته یا دسته ذخیره می‌شود و با شورت‌کد، بلوک یا ویجت المنتور (با شناسه همان نوشته) در هر جای دیگر سایت قابل نمایش است.' ),
+						array( 'q' => 'آیا باید FAQ را برای هر صفحه دوباره بسازم؟', 'a' => 'خیر. FAQ یک‌بار روی نوشته یا دسته ذخیره می‌شود و با بلوک گوتنبرگ یا ویجت المنتور در هر جای دیگر سایت هم قابل نمایش است.' ),
 						array( 'q' => 'ظاهر سوالات چقدر قابل تنظیم است؟', 'a' => 'علاوه بر ۱۴ استایل و ۱۰ طرح رنگ، رنگ‌ها، فونت، اندازه، وزن، گردی گوشه، فاصله، آیکون و جلوه هاور جداگانه قابل تغییرند.' ),
 						array( 'q' => 'برای سایت فارسی و راست‌چین آماده است؟', 'a' => 'بله. چیدمان با ویژگی‌های منطقی CSS برای RTL و LTR ساخته شده و فونت وزیرمتن به‌صورت محلی داخل افزونه قرار دارد.' ),
 						array( 'q' => 'اسکیمای گوگل را هم می‌سازد؟', 'a' => 'بله، JSON-LD از نوع FAQPage تولید می‌شود. اگر افزونه سئوی دیگری همین کار را انجام می‌دهد، با یک کلید خاموشش کنید.' ),
@@ -275,7 +275,7 @@ function soalito_schema() {
 			'fields' => array(
 				array( 'id' => 'features_kicker', 'type' => 'text', 'title' => 'برچسب کوچک', 'default' => 'چرا سوالیتو' ),
 				array( 'id' => 'features_title', 'type' => 'text', 'title' => 'عنوان', 'desc' => 'برای رنگی کردن بخشی از عنوان، آن را بین دو ستاره بگذارید: *متن*', 'default' => 'هر چیزی که یک FAQ *حرفه‌ای* لازم دارد' ),
-				array( 'id' => 'features_desc', 'type' => 'textarea', 'title' => 'توضیح', 'default' => 'از ثبت سؤال تا نمایش در نتایج گوگل؛ بدون کدنویسی و بدون وابستگی به CDN.' ),
+				array( 'id' => 'features_desc', 'type' => 'textarea', 'title' => 'توضیح', 'default' => 'از ثبت سؤال تا نمایش در نتایج گوگل؛ بدون یک خط کدنویسی.' ),
 				array(
 					'id'      => 'features_items',
 					'type'    => 'repeater',
@@ -286,16 +286,13 @@ function soalito_schema() {
 						array( 'id' => 'desc', 'type' => 'textarea', 'title' => 'توضیح' ),
 						array( 'id' => 'size', 'type' => 'select', 'title' => 'اندازه', 'options' => array( 'normal' => 'معمولی', 'wide' => 'عریض (دو ستون)' ) ),
 						array( 'id' => 'tone', 'type' => 'select', 'title' => 'رنگ کارت', 'options' => array( 'light' => 'روشن', 'dark' => 'تیره', 'brand' => 'رنگ اصلی' ) ),
-						array( 'id' => 'extra', 'type' => 'code', 'title' => 'کد/متن نمونه (اختیاری)' ),
 					),
 					'default' => array(
-						array( 'icon' => 'layout-purple', 'title' => 'یک‌بار بنویسید، همه‌جا نمایش دهید', 'desc' => 'برای هر نوشته، برگه، دسته وبلاگ یا دسته محصول چند سؤال و پاسخ ثبت کنید؛ با کشیدن ترتیب‌شان را عوض کنید. ترتیب ویرایشگر همان ترتیب نمایش در سایت است.', 'size' => 'wide', 'tone' => 'light', 'extra' => '' ),
-						array( 'icon' => 'palette-blue', 'title' => '۱۴ استایل و ۱۰ طیف رنگ', 'desc' => 'پیش‌فرض، مینیمال، کارت، شیشه‌ای، خط زمانی، دو ستونی و… با پیش‌نمایش زنده پیش از ذخیره.', 'size' => 'normal', 'tone' => 'light', 'extra' => '' ),
-						array( 'icon' => 'tile:schema:ink', 'title' => 'اسکیمای FAQPage خودکار', 'desc' => 'JSON-LD استاندارد گوگل ساخته می‌شود و پاسخ‌ها بدون HTML در داده ساختاریافته قرار می‌گیرند.', 'size' => 'normal', 'tone' => 'dark', 'extra' => "{\n  \"@type\": \"FAQPage\",\n  \"mainEntity\": [ … ]\n}" ),
-						array( 'icon' => 'tile:search:teal', 'title' => 'جستجوی زنده با هایلایت', 'desc' => 'فیلتر آنی در متن سؤال و پاسخ، همراه با دکمه باز/بستن همه.', 'size' => 'normal', 'tone' => 'light', 'extra' => '' ),
-						array( 'icon' => 'tile:keyboard:blue', 'title' => 'دسترس‌پذیری کامل', 'desc' => 'هر سؤال یک دکمه واقعی است؛ کلیدهای بالا، پایین، Home و End بین سؤال‌ها حرکت می‌کنند و تنظیم «کاهش حرکت» رعایت می‌شود.', 'size' => 'normal', 'tone' => 'light', 'extra' => '' ),
-						array( 'icon' => 'tile:link:orange', 'title' => 'لینک مستقیم به هر سؤال', 'desc' => 'لینک دارای hash، سؤال مشخص را باز و به آن اسکرول می‌کند. در چاپ و بدون جاوااسکریپت پاسخ‌ها باز می‌مانند.', 'size' => 'normal', 'tone' => 'brand', 'extra' => '' ),
-						array( 'icon' => 'swatch-teal', 'title' => 'فونت وزیرمتن محلی', 'desc' => 'فایل WOFF2 داخل افزونه است و به هیچ CDN خارجی وابسته نیست.', 'size' => 'wide', 'tone' => 'light', 'extra' => '' ),
+						array( 'icon' => 'layout-purple', 'title' => 'یک‌بار بنویسید، همه‌جا نمایش دهید', 'desc' => 'سؤال‌ها کنار همان نوشته، برگه یا دسته محصول ذخیره می‌شوند و ترتیب‌شان با کشیدن عوض می‌شود. هر جای دیگر سایت هم که لازم شد، همان داده نمایش داده می‌شود.', 'size' => 'wide', 'tone' => 'light' ),
+						array( 'icon' => 'palette-blue', 'title' => '۱۴ استایل، ۱۰ طیف رنگ', 'desc' => 'از مینیمال تا شیشه‌ای و خط زمانی؛ قبل از ذخیره، نتیجه را در پیش‌نمایش زنده ببینید.', 'size' => 'normal', 'tone' => 'light' ),
+						array( 'icon' => 'tile:schema:ink', 'title' => 'آماده برای نتایج گوگل', 'desc' => 'داده ساختاریافته FAQ خودکار ساخته می‌شود تا سؤال‌ها شانس نمایش در نتایج جستجو را داشته باشند.', 'size' => 'normal', 'tone' => 'dark' ),
+						array( 'icon' => 'tile:search:teal', 'title' => 'جستجو بین سؤال‌ها', 'desc' => 'بازدیدکننده تایپ می‌کند و فقط سؤال‌های مرتبط می‌مانند؛ عبارت پیدا‌شده هم پررنگ می‌شود.', 'size' => 'normal', 'tone' => 'light' ),
+						array( 'icon' => 'tile:keyboard:blue', 'title' => 'برای همه قابل استفاده', 'desc' => 'با صفحه‌کلید کار می‌کند، با صفحه‌خوان خوانده می‌شود و هر سؤال لینک مستقیم دارد.', 'size' => 'normal', 'tone' => 'light' ),
 					),
 				),
 			),
@@ -307,26 +304,23 @@ function soalito_schema() {
 			'title'  => 'روش‌های نمایش',
 			'icon'   => 'dashicons-editor-code',
 			'fields' => array(
-				array( 'id' => 'methods_kicker', 'type' => 'text', 'title' => 'برچسب کوچک', 'default' => 'پنج مسیر، یک داده' ),
+				array( 'id' => 'methods_kicker', 'type' => 'text', 'title' => 'برچسب کوچک', 'default' => 'یک داده، چند جای نمایش' ),
 				array( 'id' => 'methods_title', 'type' => 'text', 'title' => 'عنوان', 'desc' => 'برای رنگی کردن بخشی از عنوان، آن را بین دو ستاره بگذارید: *متن*', 'default' => 'هر جا لازم است، *همان‌جا* نشانش بده' ),
-				array( 'id' => 'methods_desc', 'type' => 'textarea', 'title' => 'توضیح', 'default' => 'همه روش‌ها از همان داده مشترک استفاده می‌کنند. برای هر محل فقط یک روش را فعال کنید تا محتوا و اسکیما تکرار نشود.' ),
+				array( 'id' => 'methods_desc', 'type' => 'textarea', 'title' => 'توضیح', 'default' => 'با ابزاری که همین حالا با آن کار می‌کنید؛ بدون کدنویسی.' ),
 				array(
 					'id'      => 'methods_tabs',
 					'type'    => 'repeater',
-					'title'   => 'تب‌ها',
+					'title'   => 'روش‌ها',
 					'fields'  => array(
 						array( 'id' => 'icon', 'type' => 'icon', 'title' => 'آیکون' ),
-						array( 'id' => 'title', 'type' => 'text', 'title' => 'عنوان تب' ),
-						array( 'id' => 'file', 'type' => 'text', 'title' => 'نام فایل روی کارت کد' ),
-						array( 'id' => 'desc', 'type' => 'html', 'title' => 'توضیح' ),
-						array( 'id' => 'code', 'type' => 'code', 'title' => 'کد نمونه' ),
+						array( 'id' => 'title', 'type' => 'text', 'title' => 'عنوان' ),
+						array( 'id' => 'desc', 'type' => 'textarea', 'title' => 'توضیح کوتاه' ),
 					),
 					'default' => array(
-						array( 'icon' => 'tile:bolt:teal', 'title' => 'نمایش خودکار', 'file' => 'settings › display', 'desc' => 'بدون درج هیچ کدی، FAQ بعد از محتوای نوشته‌ها و برگه‌ها و بعد از توضیحات دسته در آرشیوها چاپ می‌شود. برای آرشیوهای ساخته‌شده با المنتور گزینه جداگانه دارد.', 'code' => "مدیریت سوالات متداول ← تب نمایش\n✓ انتهای نوشته‌ها و برگه‌ها\n✓ آرشیوهای معمولی دسته‌بندی\n○ آرشیوهای ساخته‌شده با Elementor" ),
-						array( 'icon' => 'tile:shortcode:purple', 'title' => 'شورت‌کد', 'file' => 'shortcodes.txt', 'desc' => 'برای ویرایشگر کلاسیک، ابزارک متن یا قالب سفارشی. هر ویژگی‌ای که ننویسید از تنظیمات سراسری ارث می‌برد.', 'code' => "[wpfaq id=\"123\"]\n[wpfaq id=\"123\" style=\"card\" scheme=\"emerald\" size=\"lg\"]\n[wpfaq id=\"123\" search=\"1\" multiple=\"1\" first_open=\"0\"]\n[wpfaq_category category=\"shipping\" style=\"minimal\" schema=\"0\"]" ),
-						array( 'icon' => 'tile:block:blue', 'title' => 'بلوک گوتنبرگ', 'file' => 'block-editor', 'desc' => 'بلوک «سوالیتو» را اضافه کنید؛ شناسه را خالی بگذارید تا FAQ همان نوشته نمایش داده شود. گزینه «ارث‌بری از تنظیمات» فقط چیزی را override می‌کند که لازم دارید.', 'code' => "/  سوالیتو\n→ منبع: نوشته فعلی یا شناسه دلخواه\n→ استایل، رنگ، اندازه، آیکون، هاور\n→ سؤال اول، چند پاسخ، جستجو، Schema" ),
-						array( 'icon' => 'elementor', 'title' => 'ویجت المنتور', 'file' => 'elementor-widget', 'desc' => 'ویجت «مدیریت سوالات متداول» با چهار منبع داده و کنترل کامل رنگ، تایپوگرافی، کادر، سایه، فاصله و آیکون سفارشی.', 'code' => "منبع داده:\n• ورود دستی (فقط همین ویجت)\n• برگه / نوشته فعلی\n• دسته وبلاگ یا دسته محصول\n• شناسه سفارشی نوشته" ),
-						array( 'icon' => 'tile:api:ink', 'title' => 'REST API', 'file' => 'requests.http', 'desc' => 'برای فرانت‌اند جدا (هدلس). API فقط‌خواندنی است و داده عمومی FAQ را برمی‌گرداند.', 'code' => "GET /wp-json/wpfaq/v1/faq/123?type=post\nGET /wp-json/wpfaq/v1/faq/45?type=term\nGET /wp-json/wpfaq/v1/categories?taxonomy=product_cat" ),
+						array( 'icon' => 'tile:bolt:teal', 'title' => 'نمایش خودکار', 'desc' => 'بدون هیچ تنظیمی، زیر نوشته‌ها، برگه‌ها و آرشیو دسته‌ها.' ),
+						array( 'icon' => 'tile:block:blue', 'title' => 'بلوک گوتنبرگ', 'desc' => 'بلوک «سوالیتو» را هر جای صفحه بگذارید.' ),
+						array( 'icon' => 'elementor', 'title' => 'ویجت المنتور', 'desc' => 'با کنترل کامل رنگ، فونت و فاصله در خود المنتور.' ),
+						array( 'icon' => 'woocommerce', 'title' => 'دسته محصولات', 'desc' => 'سؤال‌های مشترک هر دسته ووکامرس، روی صفحه همان دسته.' ),
 					),
 				),
 			),
@@ -426,8 +420,8 @@ function soalito_schema() {
 					'fields'  => array( array( 'id' => 'text', 'type' => 'text', 'title' => 'متن' ) ),
 					'default' => array(
 						array( 'text' => '۱۴ استایل و ۱۰ طرح رنگ آماده' ),
-						array( 'text' => 'شورت‌کد، بلوک گوتنبرگ و ویجت المنتور' ),
-						array( 'text' => 'اسکیمای FAQPage و REST API' ),
+						array( 'text' => 'بلوک گوتنبرگ، ویجت المنتور و نمایش خودکار' ),
+						array( 'text' => 'داده ساختاریافته گوگل (FAQ Schema)' ),
 						array( 'text' => '۶ ماه پشتیبانی تخصصی رایگان' ),
 						array( 'text' => '۶ ماه ضمانت بازگشت وجه' ),
 						array( 'text' => 'دسترسی مادام‌العمر به بروزرسانی‌ها' ),
@@ -501,10 +495,10 @@ function soalito_schema() {
 						array( 'id' => 'a', 'type' => 'html', 'title' => 'پاسخ' ),
 					),
 					'default' => array(
+						array( 'q' => 'روی چه صفحه‌هایی می‌توانم FAQ بگذارم؟', 'a' => 'نوشته‌ها، برگه‌ها، دسته‌های وبلاگ و دسته‌های محصول ووکامرس. برای سؤال اختصاصی یک محصول تکی از ویجت المنتور استفاده کنید؛ متاباکس جداگانه برای محصول تکی ندارد.' ),
 						array( 'q' => 'پیش‌نیاز نصب سوالیتو چیست؟', 'a' => 'وردپرس فعال، PHP نسخه ۷.۴ تا ۸.۱ و ionCube Loader سازگار با همان نسخه PHP روی هاست. پس از ثبت لایسنس راست‌چین، منوی «مدیریت سوالات متداول» ظاهر می‌شود.' ),
-						array( 'q' => 'برای صفحه محصول تکی ووکامرس هم FAQ دارد؟', 'a' => 'سوالیتو برای <strong>دسته محصول</strong> پشتیبانی داخلی دارد، اما روی محصول تکی متاباکس اضافه نمی‌کند. برای سؤال اختصاصی یک محصول از ورود دستی در ویجت المنتور استفاده کنید.' ),
-						array( 'q' => 'با رنک‌مث یا یوست تداخل اسکیما پیدا نمی‌کند؟', 'a' => 'اگر افزونه سئوی شما هم FAQ Schema می‌سازد، اسکیمای سوالیتو را برای همان خروجی خاموش کنید (سراسری، یا با <code>schema="0"</code> در شورت‌کد).' ),
-						array( 'q' => 'اگر FAQ دو بار در صفحه نمایش داده شد چه کنم؟', 'a' => 'نمایش خودکار همراه شورت‌کد، بلوک یا ویجت روشن است. برای هر محل فقط یکی از روش‌ها را فعال نگه دارید.' ),
+												array( 'q' => 'با رنک‌مث یا یوست تداخل اسکیما پیدا نمی‌کند؟', 'a' => 'اگر افزونه سئوی شما هم FAQ Schema می‌سازد، اسکیمای سوالیتو را با یک کلید خاموش کنید؛ سراسری یا فقط برای همان بخش.' ),
+						array( 'q' => 'اگر FAQ دو بار در صفحه نمایش داده شد چه کنم؟', 'a' => 'یعنی نمایش خودکار و بلوک یا ویجت هم‌زمان روشن‌اند. برای هر صفحه فقط یکی از روش‌ها را نگه دارید.' ),
 						array( 'q' => 'با غیرفعال کردن افزونه، سوال‌ها پاک می‌شوند؟', 'a' => 'خیر. غیرفعال‌سازی فقط کش موقت را پاک می‌کند و داده‌ها در post meta و term meta باقی می‌مانند.' ),
 						array( 'q' => 'پشتیبانی و بروزرسانی چطور است؟', 'a' => '۶ ماه پشتیبانی تخصصی رایگان و دسترسی مادام‌العمر به بروزرسانی‌ها از طریق حساب راست‌چین شما.' ),
 					),

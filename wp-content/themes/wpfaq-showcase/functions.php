@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SOALITO_VERSION', '4.2.0' );
+define( 'SOALITO_VERSION', '4.3.0' );
 define( 'SOALITO_DIR', get_template_directory() );
 define( 'SOALITO_URI', get_template_directory_uri() );
 

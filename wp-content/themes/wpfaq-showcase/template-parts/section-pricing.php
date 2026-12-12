@@ -11,7 +11,7 @@ $meta  = soalito_rows( 'price_meta' );
 $inc   = soalito_rows( 'price_includes' );
 $trust = soalito_rows( 'trust_items' );
 ?>
-<section class="sec pricing" id="pricing">
+<section class="sec <?php echo esc_attr( soalito_band() ); ?> pricing" id="pricing">
 	<div class="wrap">
 		<?php soalito_heading( soalito_opt( 'pricing_kicker' ), soalito_opt( 'pricing_title' ), soalito_opt( 'pricing_desc' ) ); ?>
 

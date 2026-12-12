@@ -1,5 +1,5 @@
 === Soalito Landing — Pixi Edition ===
-Version: 4.2.0
+Version: 4.3.0
 Requires at least: 6.0
 Requires PHP: 7.4
 License: GPLv2 or later

@@ -18,7 +18,7 @@ if ( ! isset( $schemes[ $scheme ] ) ) {
 $sizes = array( 'sm' => 'فشرده', 'md' => 'عادی', 'lg' => 'بزرگ' );
 $icons = array( 'chevron' => 'شورون', 'plus' => 'بعلاوه', 'arrow' => 'فلش', 'caret' => 'فلش توپر', 'none' => 'بدون' );
 ?>
-<section class="sec showcase" id="showcase">
+<section class="sec <?php echo esc_attr( soalito_band() ); ?> showcase" id="showcase">
 	<div class="wrap">
 		<?php soalito_heading( soalito_opt( 'showcase_kicker' ), soalito_opt( 'showcase_title' ), soalito_opt( 'showcase_desc' ) ); ?>
 
@@ -99,10 +99,6 @@ $icons = array( 'chevron' => 'شورون', 'plus' => 'بعلاوه', 'arrow' => 
 					</div>
 				</div>
 
-				<div class="lab__code">
-					<code data-lab-code>[wpfaq id="123" style="<?php echo esc_html( $skin ); ?>" scheme="<?php echo esc_html( $scheme ); ?>" size="md"]</code>
-					<button type="button" class="copy-btn" data-copy-from="[data-lab-code]"><?php echo soalito_glyph( 'copy' ); // phpcs:ignore ?><span>کپی شورت‌کد</span></button>
-				</div>
 			</div>
 		</div>
 	</div>

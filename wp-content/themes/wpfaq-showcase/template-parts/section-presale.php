@@ -10,7 +10,7 @@ if ( ! $items ) {
 	return;
 }
 ?>
-<section class="sec presale" id="presale">
+<section class="sec <?php echo esc_attr( soalito_band() ); ?> presale" id="presale">
 	<div class="wrap presale__layout">
 		<div class="presale__aside">
 			<?php soalito_heading( soalito_opt( 'presale_kicker' ), soalito_opt( 'presale_title' ), '', 'start' ); ?>
@@ -19,7 +19,7 @@ if ( ! $items ) {
 				<div>
 					<strong>جواب‌تان را پیدا نکردید؟</strong>
 					<p>از بخش پرسش و پاسخ محصول در راست‌چین بپرسید؛ تیم پیکسی پاسخ می‌دهد.</p>
-					<a class="link-arrow" <?php echo soalito_href( soalito_opt( 'support_link', soalito_buy_link() ) ); // phpcs:ignore ?>>پرسیدن در راست‌چین <?php echo soalito_glyph( 'arrow-l' ); // phpcs:ignore ?></a>
+					<a class="link-arrow" <?php echo soalito_href( soalito_opt( 'support_link', soalito_buy_link() ) ); // phpcs:ignore ?>>پرسیدن در راست‌چین</a>
 				</div>
 			</div>
 		</div>

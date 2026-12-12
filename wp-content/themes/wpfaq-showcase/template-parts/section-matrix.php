@@ -10,7 +10,7 @@ if ( ! $rows ) {
 	return;
 }
 ?>
-<section class="sec matrix" id="matrix">
+<section class="sec <?php echo esc_attr( soalito_band() ); ?> matrix" id="matrix">
 	<div class="wrap wrap--mid">
 		<?php soalito_heading( soalito_opt( 'matrix_kicker' ), soalito_opt( 'matrix_title' ) ); ?>
 		<div class="table-card" data-reveal>

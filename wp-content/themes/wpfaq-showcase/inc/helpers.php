@@ -296,6 +296,17 @@ function soalito_href( $url ) {
 }
 
 /**
+ * Background band for a "plain" section: alternates paper/surface so that
+ * neighbouring sections never share a background, whatever their order.
+ */
+function soalito_band() {
+	$prev = isset( $GLOBALS['soalito_prev_tone'] ) ? $GLOBALS['soalito_prev_tone'] : 'paper';
+	$tone = 'surface' === $prev ? 'paper' : 'surface';
+	$GLOBALS['soalito_next_tone'] = $tone;
+	return 'sec--' . $tone;
+}
+
+/**
  * Escape a title and turn *marked* parts into a gradient highlight.
  * Example: "یک‌بار بخرید، *همیشه* بروز بمانید".
  */

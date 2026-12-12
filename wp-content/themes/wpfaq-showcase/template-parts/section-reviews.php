@@ -10,7 +10,7 @@ if ( ! $items ) {
 	return;
 }
 ?>
-<section class="sec reviews" id="reviews">
+<section class="sec <?php echo esc_attr( soalito_band() ); ?> reviews" id="reviews">
 	<div class="wrap">
 		<?php soalito_heading( soalito_opt( 'reviews_kicker' ), soalito_opt( 'reviews_title' ) ); ?>
 		<div class="reviews__grid">

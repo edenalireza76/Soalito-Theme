@@ -30,7 +30,7 @@ $ann_link = soalito_opt( 'announce_link', $buy );
 			<span class="announce__dot" aria-hidden="true"></span>
 			<span class="announce__text"><?php echo esc_html( soalito_opt( 'announce_text' ) ); ?></span>
 			<?php if ( soalito_opt( 'announce_link_text' ) ) : ?>
-				<a class="announce__link" <?php echo soalito_href( $ann_link ); // phpcs:ignore ?>><?php echo esc_html( soalito_opt( 'announce_link_text' ) ); ?> <?php echo soalito_glyph( 'arrow-l' ); // phpcs:ignore ?></a>
+				<a class="announce__link" <?php echo soalito_href( $ann_link ); // phpcs:ignore ?>><?php echo esc_html( soalito_opt( 'announce_link_text' ) ); ?></a>
 			<?php endif; ?>
 		</div>
 	</div>

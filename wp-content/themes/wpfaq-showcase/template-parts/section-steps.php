@@ -10,7 +10,7 @@ if ( ! $steps ) {
 	return;
 }
 ?>
-<section class="sec steps" id="steps">
+<section class="sec <?php echo esc_attr( soalito_band() ); ?> steps" id="steps">
 	<div class="wrap">
 		<?php soalito_heading( soalito_opt( 'steps_kicker' ), soalito_opt( 'steps_title' ) ); ?>
 		<ol class="steps__list">

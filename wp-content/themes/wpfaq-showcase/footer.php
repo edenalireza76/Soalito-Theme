@@ -45,8 +45,8 @@ $socials = soalito_rows( 'socials' );
 
 		<div class="site-footer__buy">
 			<h2 class="site-footer__title">خرید امن</h2>
-			<p>خرید، لایسنس و پشتیبانی از طریق مارکت رسمی راست‌چین.</p>
-			<a class="btn btn--mint btn--block" <?php echo soalito_href( $buy ); // phpcs:ignore ?>><?php echo soalito_glyph( 'cart' ); // phpcs:ignore ?><span><?php echo esc_html( soalito_opt( 'header_btn_text', 'خرید از راست‌چین' ) ); ?></span></a>
+			<p>خرید، لایسنس و پشتیبانی از طریق مارکت رسمی راست‌چین؛ با ضمانت بازگشت وجه.</p>
+			<a class="site-footer__link" <?php echo soalito_href( $buy ); // phpcs:ignore ?>>صفحه سوالیتو در راست‌چین</a>
 			<?php if ( soalito_opt( 'footer_badges' ) ) : ?>
 				<div class="site-footer__badges"><?php echo soalito_opt( 'footer_badges' ); // phpcs:ignore -- admin-provided trust-seal code. ?></div>
 			<?php endif; ?>
